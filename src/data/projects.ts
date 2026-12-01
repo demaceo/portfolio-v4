@@ -151,27 +151,50 @@ const projectData: Project[] = [
     iconHeight: 1024,
     iconScale: 1.55,
   },
-  // Placeholder entries: real descriptions and icon art still to come. The
-  // lettered glyphs ("fas fa-s icon" / "fas fa-v icon") are mapped in
-  // PROJECT_ICON_MAP until then.
+  {
+    id: 20,
+    slug: "zoori",
+    name: "Zoori",
+    description: "A dog adoption & rescue shelter based in Puerto Rico.",
+    link: "https://github.com/demaceo/pawsibilities",
+    icon: "/icons/projects/zoori.png",
+    iconWidth: 512,
+    iconHeight: 512,
+    iconFullBleed: true,
+  },
   {
     id: 18,
     slug: "squabble-up",
-    name: "Squabble Up",
-    description:
-      "A browser game you can install as a web app, playable at squabble.demaceo.com.",
+    name: "Squabble",
+    description: "A cross-platform 2D comic book styled fighting game.",
     link: "https://squabble.demaceo.com",
     linkType: "website",
-    icon: "fas fa-s icon",
+    icon: "/icons/projects/squabble.png",
+    iconWidth: 512,
+    iconHeight: 512,
+    iconFullBleed: true,
   },
+  // Placeholder icons ("fas fa-v icon" / "fas fa-c icon", mapped in
+  // PROJECT_ICON_MAP) until real art exists for these two.
   {
     id: 19,
     slug: "versus",
-    name: "Versus",
-    description: "Hasan vs., a browser game playable at demaceo.com/versus.",
+    name: "versus",
+    description:
+      "A game development studio where I build out unique gameplay experiences for players based off of my own personal life adventures & endeavors.",
     link: "https://demaceo.com/versus",
     linkType: "website",
     icon: "fas fa-v icon",
+  },
+  {
+    id: 21,
+    slug: "codepenz",
+    name: "codepenz",
+    description:
+      "A collection of some of my favorite CodePens that I have refactored for specific usability.",
+    link: "https://codepenz.demaceo.com",
+    linkType: "website",
+    icon: "fas fa-c icon",
   },
   {
     id: 8,

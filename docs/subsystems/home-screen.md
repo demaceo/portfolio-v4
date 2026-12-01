@@ -2,7 +2,7 @@
 title: Home screen (project icon grid, Featured links, app dock)
 type: subsystem
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-01
 sources:
   - code: src/components/layout/LandingPage/components/Desktop.tsx
   - code: src/components/layout/LandingPage/components/HomeScreen.tsx
@@ -28,8 +28,7 @@ glass app icons (`src/components/layout/LandingPage/components/HomeScreen.tsx`).
 **Projects.** `src/data/homeScreenProjects.ts` lists project slugs in display order; `HomeScreen`
 resolves them against the active projects from `useProjects`
 (`src/components/layout/LandingPage/components/HomeScreen.tsx:108`). A slug with no matching
-project is skipped, so a slug can be listed before its data exists (Zoori and Codepenz are, as of
-2026-11-26). Tapping a tile calls `openProject` in `LandingPage`
+project is skipped, so a slug can be listed before its data exists. Tapping a tile calls `openProject` in `LandingPage`
 (`src/components/layout/LandingPage/LandingPage.tsx:74`), the same function the ⌘K palette uses:
 it opens the Projects app with that project's detail ([[project-detail-modal]]).
 
@@ -38,8 +37,15 @@ palette ([[glass-overlays]]). Each `path` goes through `useAppActions.handleAppC
 `/documentary` opens the documentary player, an http(s) URL a new tab. On the home screen the
 external ones render as real `<a target="_blank">` links.
 
-**Placeholders.** Squabble Up and Versus have lettered glyph icons (`"fas fa-s icon"` /
-`"fas fa-v icon"`, mapped in `src/lib/constants/projectIcons.ts`) until real art exists.
+**Icons.** Zoori and Squabble use real app icons (`public/icons/projects/zoori.png`, `squabble.png`:
+512px, corners pre-rounded, taken from the `pawsibilities` and `hasanv` repos). `versus` and `codepenz`
+have lettered glyph placeholders (`"fas fa-v icon"` / `"fas fa-c icon"`, mapped in
+`src/lib/constants/projectIcons.ts`) until art exists.
+
+> ⚠️ Full-bleed app icons set `iconFullBleed: true` in `src/data/projects.ts` and keep the default
+> `iconScale`. `.home-tile-img--bleed` makes the tile fill edge to edge, while the detail modal sizes
+> the icon by `iconScale`; raising `iconScale` to fill the tile (as padded artwork does) overflows and
+> clips the modal's plate.
 
 > ⚠️ The 3D tilt writes `--rx`/`--ry`/`--glare-x`/`--glare-y` straight onto the hovered tile's
 > style (`handleTilt`, `src/components/layout/LandingPage/components/HomeScreen.tsx:27`), not React

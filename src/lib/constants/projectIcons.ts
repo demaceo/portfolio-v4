@@ -7,7 +7,7 @@ import {
   faCookieBite,
   faFilm,
   faLaptopCode,
-  faS,
+  faC,
   faV,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -23,7 +23,7 @@ export const PROJECT_ICON_MAP: Record<string, typeof faBriefcase> = {
   "fas fa-cookie-bite icon": faCookieBite,
   "fas fa-film icon": faFilm,
   // Lettered placeholders for projects still waiting on icon art.
-  "fas fa-s icon": faS,
+  "fas fa-c icon": faC,
   "fas fa-v icon": faV,
 };
 

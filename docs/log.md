@@ -170,3 +170,9 @@ Append-only. Newest entries at the bottom.
 - [[glass-overlays]]: palette `actions` prop, obsolete wheel trap rewritten, line refs refreshed.
 - `verified_at` moved on [[app-routes]], [[project-detail-modal]], [[about-chapters]] after checking
   the commits since their last sha.
+
+## [2026-12-01] change | Zoori and codepenz added; Squabble gets real art
+
+- `src/data/projects.ts`: Zoori (real icon, GitHub link) and codepenz (placeholder "C") added;
+  Squabble renamed from "Squabble Up" and given its icon; `versus` keeps a placeholder and gets the
+  user's description. New `Project.iconFullBleed` flag. See [[home-screen]].

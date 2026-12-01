@@ -134,7 +134,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenProject, handleAppClick, 
                   applyIconScale
                   preferIcon
                   sizes="96px"
-                  iconImageClassName="home-tile-img"
+                  iconImageClassName={`home-tile-img${project.iconFullBleed ? " home-tile-img--bleed" : ""}`}
                   heroImageClassName="home-tile-cover"
                   faIconClassName="home-tile-glyph"
                 />
