@@ -30,6 +30,9 @@ export interface Project {
      *  each icon's own canvas is padded around its visible artwork. Only
      *  applied by callers that opt in (see ProjectMedia's applyIconScale). */
     iconScale?: number;
+    /** The icon is a full-bleed, pre-rounded square (an app icon) rather than
+     *  artwork with padding: home-screen tiles fill edge to edge with it. */
+    iconFullBleed?: boolean;
     type?: string;
     duration?: string;
     network?: string;

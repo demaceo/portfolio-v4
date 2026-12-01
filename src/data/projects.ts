@@ -152,6 +152,51 @@ const projectData: Project[] = [
     iconScale: 1.55,
   },
   {
+    id: 20,
+    slug: "zoori",
+    name: "Zoori",
+    description: "A dog adoption & rescue shelter based in Puerto Rico.",
+    link: "https://github.com/demaceo/pawsibilities",
+    icon: "/icons/projects/zoori.png",
+    iconWidth: 512,
+    iconHeight: 512,
+    iconFullBleed: true,
+  },
+  {
+    id: 18,
+    slug: "squabble-up",
+    name: "Squabble",
+    description: "A cross-platform 2D comic book styled fighting game.",
+    link: "https://squabble.demaceo.com",
+    linkType: "website",
+    icon: "/icons/projects/squabble.png",
+    iconWidth: 512,
+    iconHeight: 512,
+    iconFullBleed: true,
+  },
+  // Placeholder icons ("fas fa-v icon" / "fas fa-c icon", mapped in
+  // PROJECT_ICON_MAP) until real art exists for these two.
+  {
+    id: 19,
+    slug: "versus",
+    name: "versus",
+    description:
+      "A game development studio where I build out unique gameplay experiences for players based off of my own personal life adventures & endeavors.",
+    link: "https://demaceo.com/versus",
+    linkType: "website",
+    icon: "fas fa-v icon",
+  },
+  {
+    id: 21,
+    slug: "codepenz",
+    name: "codepenz",
+    description:
+      "A collection of some of my favorite CodePens that I have refactored for specific usability.",
+    link: "https://codepenz.demaceo.com",
+    linkType: "website",
+    icon: "fas fa-c icon",
+  },
+  {
     id: 8,
     name: "Tech For Us",
     image:
