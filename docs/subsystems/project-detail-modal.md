@@ -9,7 +9,7 @@ sources:
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
   - code: src/data/projects.ts
-verified_at: 41b1d14
+verified_at: 04f59f2
 ---
 
 # Project detail modal
@@ -36,8 +36,18 @@ action bar.
 
 The action bar holds up to three actions: "Read case study" (opens [[case-studies]] when
 `caseStudySlug` is set, otherwise the resume breakdown for `deepDiveKey`), "Try on
-web" (when `webLink` is set; a live web build, e.g. `pinpoint.demaceo.com`) and the primary link,
-whose label and icon come from `linkType`. [[seo-indexing]]'s `SeoLayer` mirrors `webLink`.
+web" (when `webLink` is set; a live web build beside an App Store link, unused since 2026-12-24) and
+the primary link, whose label and icon come from `linkType`. [[seo-indexing]]'s `SeoLayer` mirrors
+both links.
+
+`link` is optional. Omit it, and `linkType` with it, when there is nothing public to open: the modal
+drops the button and status chip, "Read case study" takes the primary style, and with no actions at
+all the row is not rendered. `SeoLayer` and the Toolbelt's "Shipped in" chips show the name as plain
+text.
+
+> ⚠️ An App Store id or a private repo returns 404 to visitors even though it opens for the owner.
+> Check a link signed out before adding it. The removed addresses are kept in comments in
+> `projects.ts`, ready to restore.
 
 > ⚠️ On phones three labelled pills truncate each other, so `.webBtn` drops to a 50px globe button
 > (its `aria-label` names the project). Keep any further action icon-only on phones, or move the

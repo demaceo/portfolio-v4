@@ -184,3 +184,9 @@ Append-only. Newest entries at the bottom.
   `caseStudySlug` field and per-page link-preview images.
 - Pinpoint's card and breakdown no longer mention chat with officials, ElevenLabs voice, community
   zones, the swipe dashboard or the Sparkle and Readiness surveys. The app has none of them now.
+
+## [2026-12-24] fix | project cards no longer link to 404s
+
+- The App Store pages for Pinpoint, The Yap App and Payback Own, and the private `stlmnt` repo, all
+  returned 404. Pinpoint now links to its web app; the other three have no `link`.
+- `Project.link` is optional. See [[project-detail-modal]] for what each consumer does without it.
