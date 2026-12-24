@@ -176,3 +176,11 @@ Append-only. Newest entries at the bottom.
 - `src/data/projects.ts`: Zoori (real icon, GitHub link) and codepenz (placeholder "C") added;
   Squabble renamed from "Squabble Up" and given its icon; `versus` keeps a placeholder and gets the
   user's description. New `Project.iconFullBleed` flag. See [[home-screen]].
+
+## [2026-12-24] grow | case study pages, starting with Pinpoint
+
+- New [[case-studies]] page. `/projects/pinpoint` replaces the resume panel for Pinpoint only.
+- [[app-routes]], [[project-detail-modal]] and [[seo-indexing]] updated for the nested route, the
+  `caseStudySlug` field and per-page link-preview images.
+- Pinpoint's card and breakdown no longer mention chat with officials, ElevenLabs voice, community
+  zones, the swipe dashboard or the Sparkle and Readiness surveys. The app has none of them now.

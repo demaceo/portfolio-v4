@@ -2,7 +2,7 @@
 title: App routes (URL-driven overlays and the text layer)
 type: subsystem
 created: 2026-11-10
-updated: 2026-11-25
+updated: 2026-12-24
 sources:
   - code: src/lib/constants/appRoutes.ts
   - code: src/hooks/useModalState.ts
@@ -14,7 +14,7 @@ sources:
   - code: src/components/layout/LandingPage/components/AppViews.tsx
   - code: src/data/aboutMePills.ts
   - code: src/app/globals.css
-verified_at: 71adc49
+verified_at: 41b1d14
 ---
 
 # App routes
@@ -23,10 +23,11 @@ The desktop's four full-screen apps (Mindset, Skillset, Projects, Scrapbook) eac
 `/mindset`, `/skillset`, `/projects`, `/scrapbook`. They are still overlays on one desktop. The
 paths live in one place, `APP_PATHS` / `APP_ROUTES` (`src/lib/constants/appRoutes.ts`), which the
 desktop icons, the click handler, the sitemap and the route all read. Contact, the résumé and the
-documentary are modals over whatever is open and have no route.
+documentary are modals over whatever is open and have no route. A case study is a page inside
+Projects, `/projects/<slug>`: see [[case-studies]].
 
 **Structure.** `src/app/(desktop)/layout.tsx` renders `LandingPage` once, so moving between apps
-never remounts the desktop. `/` and one generated `[app]` page sit inside it; the pages render
+never remounts the desktop. `/`, one generated `[app]` page and `projects/[slug]` sit inside it; the pages render
 only metadata and the text layer. `/woozyx3` and `/api/*` are outside the group on purpose.
 
 **URL is the source of truth for which app is open.** `useModalState` derives `showAboutMe`,
@@ -70,6 +71,11 @@ route, from the same data modules the overlays use (`projects`, `services`, `pri
 > ⚠️ Escape closes only the topmost overlay (shared `overlayStack`). Picking a project in the ⌘K
 > palette opens Projects *and* that project's detail modal, so it takes two Escapes to get back to
 > `/`. That is the stack working, not a stuck URL.
+
+> ⚠️ `appKeyForPath` maps `/projects/<slug>` to Projects, so Projects stays mounted (and `inert`, via
+> `AppView`'s `covered`) under a case study. Close a case study with `setCaseStudySlug(null)`, which
+> goes to `/projects`; `closeAllModals` goes home. The MenuBar's back button picks between the two in
+> `LandingPage`.
 
 > ⚠️ The Welcome window starts open on every load, including a deep link to an app, and returns
 > when that app is closed. Not a bug, but it means `/projects` closes onto the welcome screen.
