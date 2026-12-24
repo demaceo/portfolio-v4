@@ -183,3 +183,9 @@ Append-only. Newest entries at the bottom.
   `onKeyDown` on `ModalFrame`/`ModalShell`; ignored while the card is closing; `@use-gesture`'s
   keyboard drag turned off (Shift+→ went back a project).
 - [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
+
+## [2026-12-24] fix | Coverflow no longer steps back after Shift+arrow or a held arrow
+
+- [[projects-coverflow]] added: `@use-gesture`'s keyboard drag turned off in `ProjectCoverflow`, the
+  same fix as [[project-detail-modal]]. Also records that mouse drags starting on card artwork do
+  not swipe (native image drag, not fixed).
