@@ -137,6 +137,10 @@
   align-items: center;
   justify-content: center;
   background: var(--lg-tint-strong);
+  /* Lets a mouse drag that starts on the artwork reach the swipe handler.
+     Otherwise the browser drags the <img> itself and cancels the pointer.
+     Clicks still land on the card button. */
+  pointer-events: none;
 }
 
 /* max-width AND max-height (not a fixed width) so portrait icons can't
