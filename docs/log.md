@@ -199,3 +199,8 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]]: Enter and Space open a photo, focus follows it, and Escape closes only the photo.
   In the Scrapbook, Escape used to close the whole app.
+
+## [2026-12-24] fix | Photo globe turns to the focused photo
+
+- [[dome-gallery]]: tabbing to a photo turns the globe to face it. Before, tabbing started on the far
+  side, out of sight.
