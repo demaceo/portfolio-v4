@@ -20,12 +20,12 @@
 
 **Payback — Privacy-First Consumer Intelligence Platform (React Native · Node.js · PostgreSQL)**
 
-- Built 100% on-device signal extraction from Google Takeout and Meta ZIP exports using AES-256-GCM encrypted SQLite — raw personal data never transmitted to a server
-- Implemented a checkpoint-based background processing system using `BGTaskScheduler` (iOS) / `WorkManager` (Android) to handle long-running tasks that survive app suspension and resume from interruption
+- Built on-device analysis of calendar, photos and contacts that sends the AI only counts and patterns, with results kept in an AES-256 encrypted database on the phone.
+- Saved progress checkpoints while Google Takeout and Meta exports are analyzed, so an interrupted run can be resumed when the app reopens.
 - Normalized user behavioral data into 135 unified categories across 10 pillars, consistent between Google and Meta data sources
-- Engineered a secure backend AI proxy with Google OAuth token verification, 5 req/min per-user rate limiting, global IP rate limiting (100 req/15 min), dual Gemini API key failover, and 2-minute AbortController timeout
-- Built a multi-tenant PostgreSQL analytics system with materialized views and SHA-256 anonymized category match tracking for GDPR/CCPA compliance
-- Prevented AI token truncation by batching 135+ behavioral categories into groups of 50 for Gemini 2.5 Pro calls
+- Engineered a backend AI proxy with sign-in token verification, per-user and per-IP rate limits, a request queue, a circuit breaker and server-side Gemini keys.
+- Built a PostgreSQL analytics backend with a materialized view for category totals, an analytics opt-out, and account deletion that erases a person's server data in one transaction.
+- Built a server check that compares the figures in an AI-written portrait with the data the AI was given, and removes or regenerates any it cannot match.
 
 **RentHarbor — Property Management Platform (React Native · Supabase · Three.js)**
 
@@ -68,7 +68,7 @@
 - Designed a custom multi-theme design system for PINPOINT: 5 color palettes × light/dark = 10 visual modes, with Montserrat and Raleway typography, spacing tokens, and material definitions
 - Built a 3-page swipe-based civic dashboard with persistent scroll position and smooth pager transitions — designed for daily re-engagement
 - Implemented deep linking (`pinpointapp://`) across all core content types (officials, bills, chat sessions) — enabling shareable, direct-entry flows
-- Designed a "data vault" trust metaphor for Payback — framing privacy-first architecture as a product identity, not just a technical constraint; delivered high-fidelity data visualizations using Skia and Victory Native
+- Designed a data vault metaphor for Payback that shows people what stays on their phone, with custom charts drawn in react-native-svg.
 - Built a 3D interactive property visualization in RentHarbor, giving landlords a spatial preview tool absent from competing property management apps
 - Designed a 10-step procedural creation flow for Feng Shui (draw → refine → name → annotate → furnish → preview → analyze → optimize → compare → apply) with clear spatial context at each step
 - Created animated furniture rearrangement previews (React Native Reanimated) in Feng Shui — users see AI suggestions in motion before committing to a layout change
@@ -118,7 +118,7 @@ Pinpoint Backend (Express / TypeScript)
 
 ### Payback — Privacy-First Consumer Intelligence Platform
 
-**Stack:** React Native 0.81 · Expo SDK 54 · TypeScript 5.9 · Node.js backend · PostgreSQL (Railway) · Google Gemini 2.5 Pro · Skia · Victory Native · expo-sqlite · expo-task-manager · expo-background-fetch · AES-256-GCM · piexifjs · fflate · Vitest
+**Stack:** React Native 0.81 · Expo SDK 54 · TypeScript 5.9 · Node.js backend · PostgreSQL (Railway) · Google Gemini 2.5 Pro · expo-sqlite · expo-task-manager · expo-background-task · SQLCipher (AES-256) · piexifjs · fflate · Vitest
 
 **Architecture:**
 
@@ -127,27 +127,27 @@ Mobile App (Expo)
   ├── On-device ZIP extractor (fflate)
   ├── Signal extractors (Google Takeout + Meta)
   ├── EXIF/media agent (piexifjs + expo-image-manipulator)
-  ├── Checkpoint manager (resumable background tasks)
-  ├── AES-256-GCM encrypted SQLite vault
+  ├── Checkpoint manager (resumable analysis)
+  ├── SQLCipher-encrypted SQLite vault (AES-256)
   └── Secure backend proxy ───► Gemini 2.5 Pro
          ├── Google OAuth token verification
-         ├── Rate limiting (5/min per user · 100/15min global)
+         ├── Rate limiting (per user and per IP)
          ├── Dual API key failover
-         ├── Exponential backoff + jitter (3 retries)
-         └── AbortController (2-min timeout)
+         ├── Backoff, circuit breaker and shared request queue
+         └── Figure check (invented numbers are removed)
 
 Backend → PostgreSQL (Railway)
   ├── 135 categories per user (10 pillars)
   ├── Materialized views (aggregate dashboards)
-  └── SHA-256 anonymized category match tracking
+  └── Analytics opt-out and account erase
 ```
 
 **Key Features:**
 
 - Analyzes Google Takeout (YouTube, Search, Chrome, Location, Maps, Play, Gmail, Photos) and Meta exports (Instagram + Facebook posts, activity, media)
 - 135 behavioral categories across 10 pillars: identity_lifestyle · interests_hobbies · spending_patterns · tech_adoption · life_stage + 5 more
-- 30–60 second Quick Analysis; deeper on-device Instant Analysis
-- Background processing that survives app suspension (BGTaskScheduler/WorkManager)
+- Instant portrait from calendar, photo and contact counts, plus deeper analysis of imported exports
+- Portrait figures open a sheet with their source, period and limits
 - GDPR/CCPA: data export, deletion, consent management
 - Full compliance docs: PRIVACY_POLICY · SECURITY · TERMS_OF_SERVICE · DATA_DELETION
 
@@ -252,9 +252,9 @@ Live Mode:
 | pnpm + TypeScript strict mode | All 5 projects |
 | EAS Build + EAS Update (OTA) | All 5 projects |
 | Husky + lint-staged pre-commit | PINPOINT, Payback, Yap United |
-| GitHub Actions CI/CD | PINPOINT, Payback |
+| GitHub Actions CI/CD | PINPOINT |
 | Three.js (3D) | RentHarbor, Feng Shui |
-| Skia (canvas rendering) | Payback, Feng Shui |
+| Skia (canvas rendering) | Feng Shui |
 | Firestore + security rules | PINPOINT, Feng Shui, Yap United |
-| Rate limiting (backend) | PINPOINT (30 req/min), Payback (5/user/min · 100/15min global) |
-| Jest + React Testing Library + MSW | PINPOINT, Payback |
+| Rate limiting (backend) | PINPOINT (30 req/min), Payback (per user and per IP) |
+| Jest + React Testing Library | PINPOINT (with MSW), Payback |
