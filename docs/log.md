@@ -189,3 +189,8 @@ Append-only. Newest entries at the bottom.
 - [[projects-coverflow]] added: `@use-gesture`'s keyboard drag turned off in `ProjectCoverflow`, the
   same fix as [[project-detail-modal]] (Shift+arrow or a held arrow stepped back on release).
 - Same page: `pointer-events: none` on the artwork box, so a mouse swipe can start on a card's image.
+
+## [2026-12-24] fix | Arrow keys no longer break the photo globe
+
+- [[dome-gallery]] added: `@use-gesture`'s keyboard drag turned off in both `DomeGallery` copies. One
+  arrow press had set the rotation to `NaN`, which froze the globe until it was reopened.
