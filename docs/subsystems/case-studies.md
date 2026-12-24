@@ -14,7 +14,7 @@ sources:
   - code: src/components/features/caseStudy/BeforeAfter.tsx
   - code: src/components/features/caseStudy/CaseStudy.module.css
   - code: src/app/(desktop)/projects/[slug]/page.tsx
-verified_at: 41b1d14
+verified_at: 69c76ff
 ---
 
 # Case studies
