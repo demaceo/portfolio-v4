@@ -9,7 +9,7 @@ sources:
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
   - code: src/data/projects.ts
-verified_at: eb72dba
+verified_at: 9acde3a
 ---
 
 # Project detail modal
