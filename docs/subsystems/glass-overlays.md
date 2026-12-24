@@ -24,7 +24,7 @@ sources:
   - code: src/components/layout/LandingPage/components/SearchButton.tsx
   - code: src/data/DemaceoResume.tsx
   - code: public/resume/Demaceo_Vincent_Howard_Resume.pdf
-verified_at: eb72dba
+verified_at: 6c942e7
 ---
 
 # Glass overlays
@@ -165,6 +165,8 @@ exporter that rasterised the modal was removed with the switch.)
 > ⚠️ The PDF and `src/data/DemaceoResume.tsx` are two copies of the same résumé. When the
 > owner sends a new PDF, update the data file to match — and vice versa — or the site
 > shows one résumé and downloads another.
+> Outstanding since 2026-12-24: the PDF's Payback summary still says "anonymized tracking", which the
+> app does not do. Replace it with the summary in the data file.
 
 > ⚠️ The published PDF must have the phone number *removed*, not covered: a white box
 > leaves the text selectable and searchable. Redact with a tool that deletes the text

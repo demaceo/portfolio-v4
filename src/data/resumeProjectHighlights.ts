@@ -70,11 +70,11 @@ export const resumeRoleBullets: ResumeRoleBulletGroup[] = [
       },
       {
         project: "Payback",
-        text: "Built 100% on-device signal extraction from Google Takeout and Meta ZIP exports using AES-256-GCM encrypted SQLite, ensuring raw personal data is never transmitted to a server.",
+        text: "Built on-device analysis of calendar, photos and contacts that sends the AI only counts and patterns, with results kept in an AES-256 encrypted database on the phone.",
       },
       {
         project: "Payback",
-        text: "Implemented checkpoint-based background processing using BGTaskScheduler (iOS) and WorkManager (Android) for long-running tasks that survive app suspension and resume from interruption.",
+        text: "Saved progress checkpoints while Google Takeout and Meta exports are analyzed, so an interrupted run can be resumed when the app reopens.",
       },
       {
         project: "Payback",
@@ -82,15 +82,15 @@ export const resumeRoleBullets: ResumeRoleBulletGroup[] = [
       },
       {
         project: "Payback",
-        text: "Engineered a secure backend AI proxy with Google OAuth token verification, 5 req/min per-user limiting, 100 req/15 min global limiting, dual Gemini key failover, and a 2-minute AbortController timeout.",
+        text: "Engineered a backend AI proxy with sign-in token verification, per-user and per-IP rate limits, a request queue, a circuit breaker and server-side Gemini keys.",
       },
       {
         project: "Payback",
-        text: "Built a multi-tenant PostgreSQL analytics system with materialized views and SHA-256 anonymized category match tracking for GDPR/CCPA compliance.",
+        text: "Built a PostgreSQL analytics backend with a materialized view for category totals, an analytics opt-out, and account deletion that erases a person's server data in one transaction.",
       },
       {
         project: "Payback",
-        text: "Prevented AI token truncation by batching 135+ behavioral categories into groups of 50 for Gemini 2.5 Pro calls.",
+        text: "Built a server check that compares the figures in an AI-written portrait with the data the AI was given, and removes or regenerates any it cannot match.",
       },
       {
         project: "RentHarbor",
@@ -197,7 +197,7 @@ export const resumeRoleBullets: ResumeRoleBulletGroup[] = [
       },
       {
         project: "Payback",
-        text: "Designed a data vault trust metaphor that framed privacy-first architecture as product identity, paired with high-fidelity visualizations using Skia and Victory Native.",
+        text: "Designed a data vault metaphor that shows people what stays on their phone, with custom charts drawn in react-native-svg.",
       },
       {
         project: "RentHarbor",
@@ -292,12 +292,10 @@ Pinpoint Backend (Express / TypeScript)
       "Node.js backend",
       "PostgreSQL (Railway)",
       "Gemini 2.5 Pro",
-      "Skia",
-      "Victory Native",
       "expo-sqlite",
       "expo-task-manager",
-      "expo-background-fetch",
-      "AES-256-GCM",
+      "expo-background-task",
+      "SQLCipher (AES-256)",
       "piexifjs",
       "fflate",
       "Vitest",
@@ -307,24 +305,24 @@ Pinpoint Backend (Express / TypeScript)
   |- On-device ZIP extractor (fflate)
   |- Signal extractors (Google Takeout + Meta)
   |- EXIF/media agent (piexifjs + expo-image-manipulator)
-  |- Checkpoint manager (resumable background tasks)
-  |- AES-256-GCM encrypted SQLite vault
+  |- Checkpoint manager (resumable analysis)
+  |- SQLCipher-encrypted SQLite vault (AES-256)
   '- Secure backend proxy -> Gemini 2.5 Pro
        |- Google OAuth token verification
-       |- Rate limiting (5/min per user, 100/15min global)
+       |- Rate limiting (per user and per IP)
        |- Dual API key failover
-       |- Exponential backoff + jitter (3 retries)
-       '- AbortController (2-minute timeout)
+       |- Backoff, circuit breaker and shared request queue
+       '- Figure check (invented numbers are removed)
 
 Backend -> PostgreSQL (Railway)
   |- 135 categories per user (10 pillars)
   |- Materialized views (aggregate dashboards)
-  '- SHA-256 anonymized category match tracking`,
+  '- Analytics opt-out and account erase`,
     keyFeatures: [
       "Analyzes Google Takeout and Meta exports across posts, activity, media, and behavior sources.",
       "Maps behavioral signals into 135 categories across 10 normalized pillars.",
-      "Supports 30-60 second quick analysis plus deeper on-device instant analysis.",
-      "Background processing survives app suspension via BGTaskScheduler and WorkManager.",
+      "Instant portrait from calendar, photo and contact counts, plus deeper analysis of imported exports.",
+      "Portrait figures open a sheet with their source, period and limits.",
       "GDPR/CCPA workflow support for export, deletion, and consent management.",
       "Includes compliance docs: PRIVACY_POLICY, SECURITY, TERMS_OF_SERVICE, DATA_DELETION.",
     ],
@@ -518,7 +516,7 @@ export const crossCuttingPatterns: CrossCuttingPattern[] = [
   },
   {
     pattern: "GitHub Actions CI/CD",
-    projects: "PINPOINT, Payback",
+    projects: "PINPOINT",
   },
   {
     pattern: "Three.js (3D)",
@@ -526,7 +524,7 @@ export const crossCuttingPatterns: CrossCuttingPattern[] = [
   },
   {
     pattern: "Skia (canvas rendering)",
-    projects: "Payback, Feng Shui",
+    projects: "Feng Shui",
   },
   {
     pattern: "Firestore + security rules",
@@ -534,10 +532,10 @@ export const crossCuttingPatterns: CrossCuttingPattern[] = [
   },
   {
     pattern: "Rate limiting (backend)",
-    projects: "PINPOINT (30 req/min), Payback (5/user/min, 100/15min global)",
+    projects: "PINPOINT (30 req/min), Payback (per user and per IP)",
   },
   {
-    pattern: "Jest + React Testing Library + MSW",
-    projects: "PINPOINT, Payback",
+    pattern: "Jest + React Testing Library",
+    projects: "PINPOINT (with MSW), Payback",
   },
 ];

@@ -19,6 +19,7 @@ interface CaseStudyAppViewProps {
 const LINK_ICON = { appstore: faAppStoreIos, website: faGlobe } as const;
 
 function ProductLinks({ study }: { study: CaseStudy }) {
+  if (study.links.length === 0) return null;
   return (
     <div className={styles.links}>
       {study.links.map((link, i) => (

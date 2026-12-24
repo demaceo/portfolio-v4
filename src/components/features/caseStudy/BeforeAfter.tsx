@@ -33,7 +33,7 @@ const BeforeAfter: React.FC<BeforeAfterProps> = ({ before, after, caption }) => 
           value={split}
           onChange={(e) => setSplit(Number(e.target.value))}
           className={styles.compareInput}
-          aria-label="Compare the old and new review screens"
+          aria-label="Compare the screen before and after"
           aria-valuetext={`${split}% before, ${100 - split}% after`}
         />
       </PhoneFrame>

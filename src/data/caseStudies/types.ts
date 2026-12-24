@@ -52,6 +52,7 @@ export interface CaseStudy {
   description: string;
   summary: string[];
   facts: { label: string; value: string }[];
+  /** Leave empty when there is nothing public to open. */
   links: { label: string; href: string; kind: "appstore" | "website" }[];
   hero: { front: CaseStudyScreen; back: CaseStudyScreen };
   /** Two hues from the product itself, used for rules and markers. */

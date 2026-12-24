@@ -203,6 +203,20 @@ Append-only. Newest entries at the bottom.
   keyboard drag turned off (Shift+→ went back a project).
 - [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
 
+## [2026-12-24] grow | Payback Own case study
+
+- `/projects/payback` added from data alone; see [[case-studies]]. `links` may now be empty.
+- Payback's card and breakdown no longer claim 100% on-device extraction, interruption-safe background
+  processing, Skia, Victory Native, AES-256-GCM or fixed rate limits. The app sends imported text to
+  Gemini, and the rest is gone or changed.
+
+## [2026-12-24] fix | Payback résumé claims
+
+- Payback's lines in `resumeProjectHighlights.ts`, its Markdown copy and the summary in
+  `DemaceoResume.tsx` now match the app. Removed: data never leaving the phone, background work that
+  survives suspension, SHA-256 anonymized tracking, batches of 50, fixed rate limits, Skia and Victory Native.
+- The PDF still has the old Payback summary and needs the owner's re-export; see [[glass-overlays]].
+
 ## [2026-12-24] fix | Coverflow arrow keys and mouse swipes from the artwork
 
 - [[projects-coverflow]] added: `@use-gesture`'s keyboard drag turned off in `ProjectCoverflow`, the

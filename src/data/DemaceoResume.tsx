@@ -77,7 +77,7 @@ export const DemaceoResume: DemaceoProfile = {
       name: "Payback",
       tagline: "Privacy-First Behavioral Analytics",
       summary:
-        "On-device insights using AES-256 encryption, anonymized tracking, and GDPR and CCPA data-deletion flows built in React Native and TypeScript.",
+        "AI-written portraits with figures people can trace to their source, an AES-256 encrypted on-device vault, and in-app export and account deletion, built in React Native and TypeScript.",
     },
     {
       name: "The Yap App",

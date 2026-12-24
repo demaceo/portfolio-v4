@@ -7,20 +7,21 @@ sources:
   - code: src/data/caseStudies/types.ts
   - code: src/data/caseStudies/index.ts
   - code: src/data/caseStudies/pinpoint.ts
+  - code: src/data/caseStudies/payback.ts
   - code: src/components/features/caseStudy/CaseStudyAppView.tsx
   - code: src/components/features/caseStudy/Walkthrough.tsx
   - code: src/components/features/caseStudy/PhoneScreen.tsx
   - code: src/components/features/caseStudy/BeforeAfter.tsx
   - code: src/components/features/caseStudy/CaseStudy.module.css
   - code: src/app/(desktop)/projects/[slug]/page.tsx
-verified_at: 41b1d14
+verified_at: 69c76ff
 ---
 
 # Case studies
 
 A case study is a full-screen page inside the Projects app at `/projects/<slug>`. "Read case
 study" in [[project-detail-modal]] opens it when the project has a `caseStudySlug`; a project with
-only a `deepDiveKey` still opens the resume breakdown. Pinpoint is the first.
+only a `deepDiveKey` still opens the resume breakdown. Published: Pinpoint and Payback Own.
 
 **Everything on the page is data.** `CaseStudyAppView` renders one `CaseStudy` object and knows
 nothing about any project. The order is fixed: opening, problem, walkthrough, three decisions (each
@@ -47,6 +48,10 @@ neighbours and the chosen theme are requested.
 
 > ⚠️ Open every link before publishing it. Pinpoint's App Store page (id 6759683874) returned 404 on
 > 2026-12-24, so its case study links only to the web app. Add the store link when the page loads.
+
+> ⚠️ `links` may be empty: the page then leaves out both link rows. Payback Own has none, because its
+> store builds are being retired. Its role is design and engineering, not product, so its copy must not
+> credit product decisions.
 
 > ⚠️ The 860px breakpoint is written twice, in `STACKED_QUERY` (`Walkthrough.tsx`) and in the media
 > query at the end of `CaseStudy.module.css`. Change both, or the phone vanishes in between.
