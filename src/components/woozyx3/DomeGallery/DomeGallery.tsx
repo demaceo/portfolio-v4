@@ -443,7 +443,13 @@ export default function DomeGallery({
         }
       },
     },
-    { target: mainRef, eventOptions: { passive: true } }
+    {
+      target: mainRef,
+      eventOptions: { passive: true },
+      // Off, or arrow keys also emulate a drag: key events have no clientX, so
+      // the rotation becomes NaN and the globe breaks until it is reopened.
+      drag: { pointer: { keys: false } },
+    }
   );
 
   const openItemFromElement = useCallback(
