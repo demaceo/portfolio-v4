@@ -159,7 +159,8 @@ const projectData: Project[] = [
     slug: "zoori",
     name: "Zoori",
     description: "A dog adoption & rescue shelter based in Puerto Rico.",
-    link: "https://github.com/demaceo/pawsibilities",
+    // The repo is private, so visitors get a 404. Restore if it goes public:
+    // link: "https://github.com/demaceo/pawsibilities",
     icon: "/icons/projects/zoori.png",
     iconWidth: 512,
     iconHeight: 512,

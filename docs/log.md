@@ -190,3 +190,8 @@ Append-only. Newest entries at the bottom.
 - The App Store pages for Pinpoint, The Yap App and Payback Own, and the private `stlmnt` repo, all
   returned 404. Pinpoint now links to its web app; the other three have no `link`.
 - `Project.link` is optional. See [[project-detail-modal]] for what each consumer does without it.
+
+## [2026-12-24] fix | Zoori's card no longer links to a private repo
+
+- `pawsibilities` is private, so visitors got a 404. Zoori has no `link` and, with no case study
+  yet, no actions. See [[project-detail-modal]].
