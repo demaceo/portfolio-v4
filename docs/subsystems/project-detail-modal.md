@@ -9,11 +9,13 @@ sources:
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
   - code: src/components/features/portfolio/shared/WebBadge.tsx
+  - code: src/components/features/portfolio/shared/WebBadge.module.css
+  - code: src/lib/types/index.ts
   - code: src/components/features/portfolio/ProjectsAppView/ProjectSpinningCarousel.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectCoverflow.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectListView.tsx
   - code: src/data/projects.ts
-verified_at: f51c7c4
+verified_at: 0ea9a01
 ---
 
 # Project detail modal
