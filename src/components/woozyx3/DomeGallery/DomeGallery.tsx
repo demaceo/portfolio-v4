@@ -3,6 +3,11 @@ import { useEffect, useMemo, useRef, useCallback } from "react";
 import { useGesture } from "@use-gesture/react";
 import Image from "next/image";
 import {
+  isTopmostOverlay,
+  popOverlay,
+  pushOverlay,
+} from "@/lib/utils/overlayStack";
+import {
   optimizedImageSrc,
   DOME_ENLARGED_WIDTH,
 } from "@/lib/utils/optimizedImageSrc";
@@ -200,6 +205,10 @@ export default function DomeGallery({
   const lastDragEndAt = useRef(0);
 
   const scrollLockedRef = useRef(false);
+  // While a photo is open it is the topmost overlay, so Escape and Tab belong to
+  // it and not to the app window around the gallery.
+  const overlayId = useRef(Symbol("dome-gallery-photo")).current;
+
   const lockScroll = useCallback(() => {
     if (scrollLockedRef.current) return;
     scrollLockedRef.current = true;
@@ -526,8 +535,18 @@ export default function DomeGallery({
       // the size it's actually displayed at.
       img.src = optimizedImageSrc(rawSrc, DOME_ENLARGED_WIDTH, 80);
       img.decoding = "async";
+      img.alt = ""; // the dialog around it carries the name
       overlay.appendChild(img);
+      overlay.tabIndex = -1;
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        el.getAttribute("aria-label") || "Open image"
+      );
       viewerRef.current!.appendChild(overlay);
+      pushOverlay(overlayId);
+      overlay.focus({ preventScroll: true });
 
       const tx0 = tileR.left - frameR.left;
       const ty0 = tileR.top - frameR.top;
@@ -583,7 +602,19 @@ export default function DomeGallery({
       openedImageWidth,
       openedImageHeight,
       enlargeTransitionMs,
+      overlayId,
     ]
+  );
+
+  const onTileKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); // Space would scroll the page
+      if (e.repeat || draggingRef.current || openingRef.current) return;
+      stopInertia();
+      openItemFromElement(e.currentTarget);
+    },
+    [openItemFromElement, stopInertia]
   );
 
   const onTileClick = useCallback(
@@ -647,6 +678,8 @@ export default function DomeGallery({
         focusedElRef.current = null;
         rootRef.current?.removeAttribute("data-enlarging");
         openingRef.current = false;
+        popOverlay(overlayId);
+        el.focus({ preventScroll: true });
         unlockScroll();
         return;
       }
@@ -723,6 +756,8 @@ export default function DomeGallery({
           (el.style as any).zIndex = 0;
           focusedElRef.current = null;
           rootRef.current?.removeAttribute("data-enlarging");
+          popOverlay(overlayId);
+          el.focus({ preventScroll: true });
 
           requestAnimationFrame(() => {
             parent.style.transition = "";
@@ -753,21 +788,25 @@ export default function DomeGallery({
 
     scrim.addEventListener("click", close);
     const onKey = (e: KeyboardEvent) => {
+      if (!isTopmostOverlay(overlayId)) return;
       if (e.key === "Escape") close();
+      // Nothing else in the open photo can take focus, so keep it there.
+      else if (e.key === "Tab") e.preventDefault();
     };
-    window.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
 
     return () => {
       scrim.removeEventListener("click", close);
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
     };
-  }, [enlargeTransitionMs, unlockScroll]);
+  }, [enlargeTransitionMs, unlockScroll, overlayId]);
 
   useEffect(() => {
     return () => {
+      popOverlay(overlayId);
       document.body.classList.remove("dg-scroll-lock");
     };
-  }, []);
+  }, [overlayId]);
 
   return (
     <>
@@ -812,6 +851,7 @@ export default function DomeGallery({
                     tabIndex={0}
                     aria-label={it.alt || "Open image"}
                     onClick={onTileClick}
+                    onKeyDown={onTileKeyDown}
                     onPointerUp={onTilePointerUp}
                     onTouchEnd={onTileTouchEnd}
                   >
