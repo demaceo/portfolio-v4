@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, useCallback } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useGesture } from "@use-gesture/react";
 import Image from "next/image";
 import {
@@ -160,6 +161,8 @@ function computeItemBaseRotation(
   return { rotateX, rotateY };
 }
 
+const FOCUS_TURN_MS = 300;
+
 export default function DomeGallery({
   images = DEFAULT_IMAGES,
   fit = 0.5,
@@ -199,6 +202,10 @@ export default function DomeGallery({
   const draggingRef = useRef(false);
   const movedRef = useRef(false);
   const inertiaRAF = useRef<number | null>(null);
+  // Where a keyboard-focus turn will end, or null when none is running.
+  const turnTargetRef = useRef<number | null>(null);
+  const restoringFocusRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const openingRef = useRef(false);
   const openStartedAtRef = useRef(0);
@@ -332,7 +339,42 @@ export default function DomeGallery({
       cancelAnimationFrame(inertiaRAF.current);
       inertiaRAF.current = null;
     }
+    turnTargetRef.current = null;
   }, []);
+
+  const setRotationY = useCallback((y: number) => {
+    rotationRef.current = { x: rotationRef.current.x, y };
+    applyTransform(rotationRef.current.x, y);
+  }, []);
+
+  /** Turn the globe sideways, the short way round, until `y` is reached. */
+  const turnTo = useCallback(
+    (y: number) => {
+      stopInertia();
+      if (prefersReducedMotion) {
+        setRotationY(y);
+        return;
+      }
+      const from = rotationRef.current.y;
+      const delta = wrapAngleSigned(y - from);
+      const startedAt = performance.now();
+      turnTargetRef.current = y;
+      const step = (now: number) => {
+        const t = clamp((now - startedAt) / FOCUS_TURN_MS, 0, 1);
+        if (t === 1) {
+          inertiaRAF.current = null;
+          turnTargetRef.current = null;
+          setRotationY(y);
+          return;
+        }
+        const eased = 1 - Math.pow(1 - t, 3);
+        setRotationY(wrapAngleSigned(from + delta * eased));
+        inertiaRAF.current = requestAnimationFrame(step);
+      };
+      inertiaRAF.current = requestAnimationFrame(step);
+    },
+    [prefersReducedMotion, setRotationY, stopInertia]
+  );
 
   const startInertia = useCallback(
     (vx: number, vy: number) => {
@@ -611,10 +653,33 @@ export default function DomeGallery({
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault(); // Space would scroll the page
       if (e.repeat || draggingRef.current || openingRef.current) return;
+      // Finish a turn first, so the photo grows from where its tile ends up.
+      const turnTarget = turnTargetRef.current;
       stopInertia();
+      if (turnTarget !== null) setRotationY(turnTarget);
       openItemFromElement(e.currentTarget);
     },
-    [openItemFromElement, stopInertia]
+    [openItemFromElement, setRotationY, stopInertia]
+  );
+
+  // Most tiles are on the far side of the globe, so bring a tabbed-to tile to
+  // the front. Mouse focus and focus returned after closing a photo stay put.
+  const onTileFocus = useCallback(
+    (e: React.FocusEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      if (restoringFocusRef.current || draggingRef.current) return;
+      if (!el.matches(":focus-visible")) return;
+      const parent = el.parentElement as HTMLElement;
+      const { rotateY } = computeItemBaseRotation(
+        getDataNumber(parent, "offsetX", 0),
+        getDataNumber(parent, "offsetY", 0),
+        getDataNumber(parent, "sizeX", 2),
+        getDataNumber(parent, "sizeY", 2),
+        segments
+      );
+      turnTo(wrapAngleSigned(-rotateY));
+    },
+    [segments, turnTo]
   );
 
   const onTileClick = useCallback(
@@ -652,6 +717,12 @@ export default function DomeGallery({
     const scrim = scrimRef.current;
     if (!scrim) return;
 
+    const restoreFocus = (el: HTMLElement) => {
+      restoringFocusRef.current = true;
+      el.focus({ preventScroll: true });
+      restoringFocusRef.current = false;
+    };
+
     const close = () => {
       if (performance.now() - openStartedAtRef.current < 250) return;
 
@@ -679,7 +750,7 @@ export default function DomeGallery({
         rootRef.current?.removeAttribute("data-enlarging");
         openingRef.current = false;
         popOverlay(overlayId);
-        el.focus({ preventScroll: true });
+        restoreFocus(el);
         unlockScroll();
         return;
       }
@@ -757,7 +828,7 @@ export default function DomeGallery({
           focusedElRef.current = null;
           rootRef.current?.removeAttribute("data-enlarging");
           popOverlay(overlayId);
-          el.focus({ preventScroll: true });
+          restoreFocus(el);
 
           requestAnimationFrame(() => {
             parent.style.transition = "";
@@ -852,6 +923,7 @@ export default function DomeGallery({
                     aria-label={it.alt || "Open image"}
                     onClick={onTileClick}
                     onKeyDown={onTileKeyDown}
+                    onFocus={onTileFocus}
                     onPointerUp={onTilePointerUp}
                     onTouchEnd={onTileTouchEnd}
                   >
