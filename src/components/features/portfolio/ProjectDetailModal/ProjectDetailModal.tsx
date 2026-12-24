@@ -49,6 +49,7 @@ interface ProjectDetailModalProps {
   projects: Pick<Project, "id" | "name">[];
   onBack: () => void;
   onOpenDeepDive: (deepDiveKey?: string) => void;
+  onOpenCaseStudy: (slug: string) => void;
   onNext: () => void;
   onPrev: () => void;
   onSelect: (id: number) => void;
@@ -66,6 +67,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   projects,
   onBack,
   onOpenDeepDive,
+  onOpenCaseStudy,
   onNext,
   onPrev,
   onSelect,
@@ -129,6 +131,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
   const meta = project.linkType ? LINK_TYPE_META[project.linkType] : DEFAULT_META;
   const mediaKind = getProjectMediaKind(project);
+  const hasCaseStudy = Boolean(project.caseStudySlug || project.deepDiveKey);
   const index = projects.findIndex((p) => p.id === project.id);
   const hasSiblings = projects.length > 1 && index !== -1;
   const enter = reduceMotion ? false : { opacity: 0, y: 10 };
@@ -169,7 +172,9 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                       <i />
                       <i />
                     </span>
-                    <span className={styles.browserUrl}>{hostOf(project.link)}</span>
+                    {project.link && (
+                      <span className={styles.browserUrl}>{hostOf(project.link)}</span>
+                    )}
                   </div>
                   <div className={styles.browserView}>
                     <ProjectMedia
@@ -300,44 +305,53 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </nav>
           )}
 
-          <div className={styles.actions}>
-            {project.deepDiveKey && (
-              <button
-                type="button"
-                className={styles.secondaryBtn}
-                onClick={swipeGuard(() => onOpenDeepDive(project.deepDiveKey))}
-              >
-                Read case study
-              </button>
-            )}
-            {project.webLink && (
-              <a
-                href={project.webLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.secondaryBtn} ${styles.webBtn}`}
-                aria-label={`Try ${project.name} on the web (opens in a new tab)`}
-                onClick={(e) => {
-                  if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
-                }}
-              >
-                <FontAwesomeIcon icon={faGlobe} aria-hidden="true" />
-                <span>Try on web</span>
-              </a>
-            )}
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.primaryBtn}
-              onClick={(e) => {
-                if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
-              }}
-            >
-              <FontAwesomeIcon icon={meta.icon} aria-hidden="true" />
-              <span>{meta.cta}</span>
-            </a>
-          </div>
+          {(hasCaseStudy || project.webLink || project.link) && (
+            <div className={styles.actions}>
+              {hasCaseStudy && (
+                <button
+                  type="button"
+                  // With no link to open, this is the card's main action.
+                  className={project.link ? styles.secondaryBtn : styles.primaryBtn}
+                  onClick={swipeGuard(() =>
+                    project.caseStudySlug
+                      ? onOpenCaseStudy(project.caseStudySlug)
+                      : onOpenDeepDive(project.deepDiveKey)
+                  )}
+                >
+                  Read case study
+                </button>
+              )}
+              {project.webLink && (
+                <a
+                  href={project.webLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${styles.secondaryBtn} ${styles.webBtn}`}
+                  aria-label={`Try ${project.name} on the web (opens in a new tab)`}
+                  onClick={(e) => {
+                    if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
+                  }}
+                >
+                  <FontAwesomeIcon icon={faGlobe} aria-hidden="true" />
+                  <span>Try on web</span>
+                </a>
+              )}
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryBtn}
+                  onClick={(e) => {
+                    if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
+                  }}
+                >
+                  <FontAwesomeIcon icon={meta.icon} aria-hidden="true" />
+                  <span>{meta.cta}</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </ModalFrame>

@@ -731,17 +731,23 @@ const ToolbeltGraph: React.FC<ToolbeltGraphProps> = ({
         <div className={styles.toolCardSection}>
           <span className={styles.toolCardSectionLabel}>Shipped in</span>
           <div className={styles.toolCardChips}>
-            {usage.projects.map((project) => (
-              <a
-                key={project.id}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.toolCardChip}
-              >
-                {project.name}
-              </a>
-            ))}
+            {usage.projects.map((project) =>
+              project.link ? (
+                <a
+                  key={project.id}
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.toolCardChip}
+                >
+                  {project.name}
+                </a>
+              ) : (
+                <span key={project.id} className={styles.toolCardChip}>
+                  {project.name}
+                </span>
+              )
+            )}
           </div>
         </div>
       ) : null}

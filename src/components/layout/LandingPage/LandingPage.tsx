@@ -143,6 +143,8 @@ const LandingPage = () => {
     ? "About"
     : modalState.showSkillset
     ? "Skillset"
+    : modalState.caseStudySlug
+    ? "Case study"
     : modalState.showProjects
     ? "Projects"
     : modalState.showScrapbook
@@ -169,7 +171,11 @@ const LandingPage = () => {
             TimeDisplay={TimeDisplay}
             isAppViewOpen={isAppViewOpen}
             activeAppTitle={activeAppTitle}
-            onBack={modalActions.closeAllModals}
+            onBack={
+              modalState.caseStudySlug
+                ? () => modalActions.setCaseStudySlug(null)
+                : modalActions.closeAllModals
+            }
           />
 
           <SearchButton
@@ -215,6 +221,8 @@ const LandingPage = () => {
             setShowSkillset={modalActions.setShowSkillset}
             showProjects={modalState.showProjects}
             setShowProjects={modalActions.setShowProjects}
+            caseStudySlug={modalState.caseStudySlug}
+            setCaseStudySlug={modalActions.setCaseStudySlug}
             showScrapbook={modalState.showScrapbook}
             setShowScrapbook={modalActions.setShowScrapbook}
             selectedServiceId={modalState.selectedServiceId}

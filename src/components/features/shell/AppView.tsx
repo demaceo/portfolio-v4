@@ -20,7 +20,14 @@ import styles from "./AppView.module.css";
  * within an AppView (e.g. DocumentaryPlayer from About's Featured chapter)
  * still stacks correctly — Escape closes only the topmost of the two.
  */
-const AppView: React.FC<AppViewProps> = ({ onClose, title, headerActions, titleId, children }) => {
+const AppView: React.FC<AppViewProps> = ({
+  onClose,
+  title,
+  headerActions,
+  titleId,
+  covered = false,
+  children,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const instanceId = useRef(Symbol("app-view")).current;
   const prefersReducedMotion = useReducedMotion();
@@ -79,6 +86,7 @@ const AppView: React.FC<AppViewProps> = ({ onClose, title, headerActions, titleI
       role="region"
       aria-labelledby={resolvedTitleId}
       tabIndex={-1}
+      inert={covered}
       variants={variants}
       initial="initial"
       animate="animate"

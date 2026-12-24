@@ -8,8 +8,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Real-time translation app combining Gemini Live speech translation, multilingual TTS, and location-based social conversation zones.",
-    link: "https://apps.apple.com/app/id6759472914",
-    linkType: "appstore",
+    // App Store page was 404 on 2026-12-24. Restore once it is public:
+    // link: "https://apps.apple.com/app/id6759472914", linkType: "appstore",
     deepDiveKey: "yap-united",
     stackPreview: [
       "React Native",
@@ -53,16 +53,18 @@ const projectData: Project[] = [
     name: "Pinpoint",
     yearRange: "2025-2026",
     description:
-      "React Native mobile app for civic engagement: find elected officials, analyze policy alignment, and communicate through AI-assisted workflows on iOS and Android.",
-    link: "https://apps.apple.com/app/id6759683874",
-    linkType: "appstore",
-    webLink: "https://pinpoint.demaceo.com",
+      "Civic engagement app: see how your elected officials voted, compare their votes with your own, and write to them. AI can suggest answers, but every vote stays yours.",
+    // App Store page was 404 on 2026-12-24. Once it is public, make it `link` with linkType
+    // "appstore" (https://apps.apple.com/app/id6759683874) and move the web app to `webLink`.
+    link: "https://pinpoint.demaceo.com",
+    linkType: "website",
     deepDiveKey: "pinpoint",
+    caseStudySlug: "pinpoint",
     stackPreview: ["React Native", "Expo SDK 54", "Express", "PostgreSQL"],
     highlights: [
-      "Full-stack iOS and Android deployment with zero-downtime delivery.",
-      "JWKS-based Firebase token verification without Firebase Admin SDK.",
-      "Gemini SSE chat and ElevenLabs voice responses for AI official simulations.",
+      "Bill Match: vote on real bills, then see how your answers compare with your officials'.",
+      "AI vote suggestions that explain themselves and are never cast without your approval.",
+      "Letters to one representative or a whole delegation, handed to your own mail app.",
     ],
     icon: "/icons/projects/pinpoint.png",
     iconWidth: 1024,
@@ -76,7 +78,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Free React Native app that surfaces verified, open US class action settlements, checks user eligibility, and helps fill the official claim form, never auto-submitting on a user's behalf.",
-    link: "https://github.com/demaceo/stlmnt",
+    // The repo is private, so visitors get a 404. Restore if it goes public:
+    // link: "https://github.com/demaceo/stlmnt",
     stackPreview: ["React Native", "Expo", "Firebase", "TypeScript"],
     highlights: [
       "Ingestion workers scrape FTC, JND, Atticus, Simpluris, and Kroll feeds into a curation queue.",
@@ -96,8 +99,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Privacy-first consumer intelligence platform that processes personal data on-device and generates secure behavioral analytics.",
-    link: "https://apps.apple.com/app/id6754859483",
-    linkType: "appstore",
+    // App Store page was 404 on 2026-12-24. Restore once it is public:
+    // link: "https://apps.apple.com/app/id6754859483", linkType: "appstore",
     deepDiveKey: "payback",
     stackPreview: ["React Native", "Node.js", "PostgreSQL", "Gemini 2.5 Pro"],
     highlights: [
@@ -156,7 +159,8 @@ const projectData: Project[] = [
     slug: "zoori",
     name: "Zoori",
     description: "A dog adoption & rescue shelter based in Puerto Rico.",
-    link: "https://github.com/demaceo/pawsibilities",
+    // The repo is private, so visitors get a 404. Restore if it goes public:
+    // link: "https://github.com/demaceo/pawsibilities",
     icon: "/icons/projects/zoori.png",
     iconWidth: 512,
     iconHeight: 512,

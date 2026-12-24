@@ -177,6 +177,25 @@ Append-only. Newest entries at the bottom.
   Squabble renamed from "Squabble Up" and given its icon; `versus` keeps a placeholder and gets the
   user's description. New `Project.iconFullBleed` flag. See [[home-screen]].
 
+## [2026-12-24] grow | case study pages, starting with Pinpoint
+
+- New [[case-studies]] page. `/projects/pinpoint` replaces the resume panel for Pinpoint only.
+- [[app-routes]], [[project-detail-modal]] and [[seo-indexing]] updated for the nested route, the
+  `caseStudySlug` field and per-page link-preview images.
+- Pinpoint's card and breakdown no longer mention chat with officials, ElevenLabs voice, community
+  zones, the swipe dashboard or the Sparkle and Readiness surveys. The app has none of them now.
+
+## [2026-12-24] fix | project cards no longer link to 404s
+
+- The App Store pages for Pinpoint, The Yap App and Payback Own, and the private `stlmnt` repo, all
+  returned 404. Pinpoint now links to its web app; the other three have no `link`.
+- `Project.link` is optional. See [[project-detail-modal]] for what each consumer does without it.
+
+## [2026-12-24] fix | Zoori's card no longer links to a private repo
+
+- `pawsibilities` is private, so visitors got a 404. Zoori has no `link` and, with no case study
+  yet, no actions. See [[project-detail-modal]].
+
 ## [2026-12-24] fix | Arrow keys work as soon as a project card opens
 
 - [[project-detail-modal]]: ←/→ handler moved from `.detail` to the dialog through a new optional

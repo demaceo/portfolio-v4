@@ -17,12 +17,17 @@ interface ProjectsAppViewProps extends ModalProps {
   initialProjectId?: number;
   /** Changes on every external "open this project" request (⌘K palette). */
   projectRequestKey?: number;
+  /** A case study is open on top of this view. */
+  covered?: boolean;
+  onOpenCaseStudy: (slug: string) => void;
 }
 
 const ProjectsAppView: React.FC<ProjectsAppViewProps> = ({
   onClose,
   initialProjectId,
   projectRequestKey,
+  covered = false,
+  onOpenCaseStudy,
 }) => {
   const { activeProjects, archivedProjects, getProjectById } = useProjects();
   const [activeTab, setActiveTab] = useState<"featured" | "more">("featured");
@@ -75,7 +80,7 @@ const ProjectsAppView: React.FC<ProjectsAppViewProps> = ({
 
   return (
     <>
-      <AppView onClose={onClose} title="Projects" titleId="projects-title">
+      <AppView onClose={onClose} title="Projects" titleId="projects-title" covered={covered}>
         <div className={styles.gallery}>
           <div className={styles.topbar}>
             <FilterBar
@@ -121,7 +126,8 @@ const ProjectsAppView: React.FC<ProjectsAppViewProps> = ({
       </AppView>
 
       <AnimatePresence>
-        {selectedProject && (
+        {/* Hidden, not deselected, under a case study: closing it returns to this project. */}
+        {selectedProject && !covered && (
           <ProjectDetailModal
             key="project-detail"
             project={selectedProject}
@@ -129,6 +135,7 @@ const ProjectsAppView: React.FC<ProjectsAppViewProps> = ({
             onSelect={setSelectedProjectId}
             onBack={() => setSelectedProjectId(null)}
             onOpenDeepDive={handleOpenDeepDive}
+            onOpenCaseStudy={onOpenCaseStudy}
             onNext={() => handleNavigateProject(1)}
             onPrev={() => handleNavigateProject(-1)}
           />

@@ -2,7 +2,7 @@
 title: SEO indexing (sitemap, robots, canonical host, metadata)
 type: subsystem
 created: 2026-11-10
-updated: 2026-11-12
+updated: 2026-12-24
 sources:
   - code: src/lib/constants/site.ts
   - code: src/lib/seo.ts
@@ -14,7 +14,7 @@ sources:
   - code: src/app/(desktop)/layout.tsx
   - code: src/lib/constants/appRoutes.ts
   - code: next.config.ts
-verified_at: 19053ce
+verified_at: 41b1d14
 ---
 
 # SEO indexing
@@ -26,6 +26,7 @@ verified_at: 19053ce
 
 - **Sitemap**: the home page plus every `APP_ROUTES` entry with `indexable: true`
   (`/mindset`, `/skillset`, `/projects`). Adding an indexable app there adds it to the sitemap.
+  Every entry in `src/data/caseStudies` is added too ([[case-studies]]).
 - **Metadata**: `pageMetadata()` in `src/lib/seo.ts` builds title, description, canonical and
   Open Graph for the home page (`src/app/(desktop)/page.tsx`) and for each app route
   (`generateMetadata` in `src/app/(desktop)/[app]/page.tsx`). The root layout holds only the
@@ -49,7 +50,8 @@ verified_at: 19053ce
 
 > ⚠️ Next replaces `openGraph` wholesale when a page sets its own; nested fields are not merged.
 > A page that writes its own `openGraph` object silently loses the image. Build it with
-> `siteOpenGraph()` in `src/lib/seo.ts`, which is the one place the image is declared.
+> `siteOpenGraph()` in `src/lib/seo.ts`, which is the one place the image is declared. A page with its
+> own image passes `image` to `pageMetadata`, which sets the Twitter card as well.
 
 > ⚠️ `/scrapbook` is a real route but `indexable: false` in `APP_ROUTES`: it is `noindex` and not
 > in the sitemap (photos and captions, nothing to summarise). Flip the flag to change both at once;

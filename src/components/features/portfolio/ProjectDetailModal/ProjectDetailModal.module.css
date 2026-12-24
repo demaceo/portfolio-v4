@@ -580,6 +580,11 @@
     display: none;
   }
 
+  /* With the nav hidden, a project with no actions would leave an empty bar. */
+  .footer:not(:has(.actions)) {
+    display: none;
+  }
+
   .actions {
     width: 100%;
     margin-left: 0;

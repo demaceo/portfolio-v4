@@ -29,6 +29,13 @@ const ProjectsAppView = dynamic(
   }
 );
 
+const CaseStudyAppView = dynamic(
+  () => import("@/components/features/caseStudy/CaseStudyAppView"),
+  {
+    loading: () => <LoadingView />,
+  }
+);
+
 const ScrapbookAppView = dynamic(
   () => import("@/components/features/scrapbook/ScrapbookAppView/ScrapbookAppView"),
   {
@@ -43,6 +50,8 @@ interface AppViewsProps {
   setShowSkillset: (show: boolean) => void;
   showProjects: boolean;
   setShowProjects: (show: boolean) => void;
+  caseStudySlug: string | null;
+  setCaseStudySlug: (slug: string | null) => void;
   showScrapbook: boolean;
   setShowScrapbook: (show: boolean) => void;
   selectedServiceId: string | null;
@@ -66,6 +75,8 @@ const AppViews: React.FC<AppViewsProps> = ({
   setShowSkillset,
   showProjects,
   setShowProjects,
+  caseStudySlug,
+  setCaseStudySlug,
   showScrapbook,
   setShowScrapbook,
   selectedServiceId,
@@ -108,6 +119,18 @@ const AppViews: React.FC<AppViewsProps> = ({
             }}
             initialProjectId={selectedProjectId ?? undefined}
             projectRequestKey={projectRequestKey}
+            covered={caseStudySlug !== null}
+            onOpenCaseStudy={setCaseStudySlug}
+          />
+        )}
+      </AnimatePresence>
+      {/* After Projects in the DOM: AppViews share a z-index, so order puts it on top. */}
+      <AnimatePresence>
+        {caseStudySlug && (
+          <CaseStudyAppView
+            key={`case-study-${caseStudySlug}`}
+            slug={caseStudySlug}
+            onClose={() => setCaseStudySlug(null)}
           />
         )}
       </AnimatePresence>

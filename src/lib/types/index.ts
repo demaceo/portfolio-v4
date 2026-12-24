@@ -17,10 +17,15 @@ export interface Project {
     image?: string | StaticImageData;
     name: string;
     description: string;
-    link: string;
+    /** Where the primary action goes. Omit it when there is nothing public to open (an unlisted
+     *  app, a private repo): every consumer then drops the link instead of pointing at a 404. */
+    link?: string;
     highlights?: string[];
     stackPreview?: string[];
     deepDiveKey?: string;
+    /** Slug of the project's case study in src/data/caseStudies. "Read case study" opens it at
+     *  /projects/<slug>; without one it falls back to `deepDiveKey`'s resume breakdown. */
+    caseStudySlug?: string;
     icon?: string;
     /** Native pixel dimensions of `icon` when it's an image path — lets callers
      *  reserve a correctly-shaped box instead of assuming square artwork. */
@@ -136,6 +141,8 @@ export interface AppViewProps {
     children: ReactNode;
     headerActions?: ReactNode;
     titleId?: string;
+    /** Another AppView is open on top: keep this one mounted but out of reach. */
+    covered?: boolean;
 }
 
 export interface ModalState {
@@ -154,6 +161,8 @@ export interface ModalsState {
     showProjects: boolean;
     showDocumentary: boolean;
     showScrapbook: boolean;
+    /** The case study open on top of Projects (`/projects/<slug>`), read from the URL. */
+    caseStudySlug: string | null;
     showContactNotification: boolean;
     selectedServiceId: string | null;
     selectedProjectId: number | null;
@@ -168,6 +177,7 @@ export interface ModalActions {
     setShowProjects: (show: boolean) => void;
     setShowDocumentary: (show: boolean) => void;
     setShowScrapbook: (show: boolean) => void;
+    setCaseStudySlug: (slug: string | null) => void;
     setShowContactNotification: (show: boolean) => void;
     setSelectedServiceId: (id: string | null) => void;
     setSelectedProjectId: (id: number | null) => void;
