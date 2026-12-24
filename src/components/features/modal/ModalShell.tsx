@@ -15,6 +15,7 @@ const ModalShell: React.FC<ModalShellProps> = ({
   dialogClassName,
   motionPreset = "pop",
   initialFocusRef,
+  onKeyDown,
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const instanceId = useRef(Symbol("modal")).current;
@@ -53,6 +54,10 @@ const ModalShell: React.FC<ModalShellProps> = ({
     if (event.target === event.currentTarget && isTopmostOverlay(instanceId)) {
       onClose();
     }
+  };
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (isTopmostOverlay(instanceId)) onKeyDown?.(event);
   };
 
   // Symmetric enter/exit so closing fades out instead of popping. A spring on
@@ -114,6 +119,7 @@ const ModalShell: React.FC<ModalShellProps> = ({
         aria-labelledby={titleId}
         aria-label={titleId ? undefined : ariaLabel ?? "Modal dialog"}
         tabIndex={-1}
+        onKeyDown={handleDialogKeyDown}
         variants={dialogVariants}
         initial="initial"
         animate="animate"

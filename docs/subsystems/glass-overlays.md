@@ -2,7 +2,7 @@
 title: Glass overlays (modals, AppViews, ⌘K palette)
 type: subsystem
 created: 2026-11-05
-updated: 2026-11-26
+updated: 2026-12-24
 sources:
   - code: src/app/globals.css
   - code: src/components/features/modal/ModalFrame.tsx
@@ -24,7 +24,7 @@ sources:
   - code: src/components/layout/LandingPage/components/SearchButton.tsx
   - code: src/data/DemaceoResume.tsx
   - code: public/resume/Demaceo_Vincent_Howard_Resume.pdf
-verified_at: 71adc49
+verified_at: eb72dba
 ---
 
 # Glass overlays
@@ -72,13 +72,17 @@ the same variable names still give it Warm Noir there.
 - **`ModalFrame`** (`src/components/features/modal/ModalFrame.tsx`) is the only modal
   shell. `presentation="window"` floats centered; `"sheet"` docks to the bottom edge.
   On phones (`SHEET_MEDIA_QUERY`, `src/hooks/useMediaQuery.ts:30`) every modal becomes
-  a bottom sheet regardless of the prop (`src/components/features/modal/ModalFrame.tsx:46`). The header shows `eyebrow`,
+  a bottom sheet regardless of the prop (`src/components/features/modal/ModalFrame.tsx:47`). The header shows `eyebrow`,
   falling back to `title`; the dialog's accessible name is a visually-hidden element
   carrying `titleId`, so consumers must **not** put that id on their own heading.
 - **`ModalShell`** (`src/components/features/modal/ModalShell.tsx`) owns overlay-stack,
   Esc, focus trap, scroll lock and focus return. `motionPreset="sheet"` slides up
-  (`src/components/features/modal/ModalShell.tsx:73`); reduced motion cross-fades. `initialFocusRef` focuses a specific
-  element (the palette's input) instead of the dialog (`src/components/features/modal/ModalShell.tsx:40`).
+  (`src/components/features/modal/ModalShell.tsx:78`); reduced motion cross-fades. `initialFocusRef` focuses a specific
+  element (the palette's input) instead of the dialog (`src/components/features/modal/ModalShell.tsx:41`).
+  Optional `onKeyDown` (also on `ModalFrame`) receives keys pressed anywhere in the dialog, only
+  while it is the topmost overlay (`src/components/features/modal/ModalShell.tsx:59`); use it for
+  modal-wide shortcuts, since focus starts on the dialog element, outside `children`.
+  [[project-detail-modal]] is the only user.
 - **`AppView`** (`src/components/features/shell/AppView.tsx`) is the full-screen
   takeover; it carries `glass-scope` too.
 

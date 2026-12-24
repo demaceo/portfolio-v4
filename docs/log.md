@@ -195,3 +195,10 @@ Append-only. Newest entries at the bottom.
 
 - `pawsibilities` is private, so visitors got a 404. Zoori has no `link` and, with no case study
   yet, no actions. See [[project-detail-modal]].
+
+## [2026-12-24] fix | Arrow keys work as soon as a project card opens
+
+- [[project-detail-modal]]: ←/→ handler moved from `.detail` to the dialog through a new optional
+  `onKeyDown` on `ModalFrame`/`ModalShell`; ignored while the card is closing; `@use-gesture`'s
+  keyboard drag turned off (Shift+→ went back a project).
+- [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
