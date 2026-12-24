@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { APP_ROUTES, type AppKey } from "@/lib/constants/appRoutes";
+import { APP_ROUTES, caseStudyPath, type AppKey } from "@/lib/constants/appRoutes";
 import { EXTERNAL_LINKS } from "@/lib/constants/paths";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/constants/site";
 import { aboutMePills, profileHighlights } from "@/data/aboutMePills";
+import type { CaseStudy } from "@/data/caseStudies";
 import principles from "@/data/principles";
 import projects from "@/data/projects";
 import services from "@/data/services";
@@ -127,6 +128,13 @@ function Projects() {
           </h2>
           {project.yearRange && <p>{project.yearRange}</p>}
           <p>{project.description}</p>
+          {project.caseStudySlug && (
+            <p>
+              <Link href={caseStudyPath(project.caseStudySlug)} prefetch={false}>
+                {project.name} case study
+              </Link>
+            </p>
+          )}
           {project.webLink && (
             <p>
               <a href={project.webLink}>Try {project.name} on the web</a>
@@ -153,6 +161,83 @@ const CONTENT: Partial<Record<AppKey, () => React.JSX.Element>> = {
   skillset: Skillset,
   projects: Projects,
 };
+
+/** The text of one case study, in reading order, from the same data the overlay renders. */
+export function CaseStudySeoLayer({ study }: { study: CaseStudy }) {
+  const { problem, walkthrough, decisions, iteration, engineering, outcome } = study;
+  return (
+    <main className="seo-layer" inert>
+      <article>
+        <h1>{`${study.project}: ${study.title}`}</h1>
+        {study.summary.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <h2>{problem.title}</h2>
+        {problem.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <h2>{walkthrough.title}</h2>
+        {walkthrough.chapters.map((chapter) => (
+          <section key={chapter.title}>
+            <h3>{chapter.title}</h3>
+            {chapter.steps.map((step) => (
+              <div key={step.title}>
+                <h4>{step.title}</h4>
+                <p>{step.body}</p>
+                {step.hotspots?.map((spot) => (
+                  <p key={spot.title}>
+                    <strong>{spot.title}.</strong> {spot.note}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </section>
+        ))}
+        <h2>{decisions.title}</h2>
+        {decisions.items.map((item) => (
+          <section key={item.title}>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <p>The easier option: {item.easier}</p>
+          </section>
+        ))}
+        <h2>{iteration.title}</h2>
+        <p>{`${iteration.stat.value} ${iteration.stat.label}`}</p>
+        {iteration.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <ul>
+          {iteration.changes.map((change) => (
+            <li key={change}>{change}</li>
+          ))}
+        </ul>
+        <h2>{engineering.title}</h2>
+        {engineering.items.map((item) => (
+          <section key={item.title}>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </section>
+        ))}
+        <h2>{outcome.title}</h2>
+        {outcome.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <ul>
+          {outcome.next.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p>{study.provenance}</p>
+        {study.links.map((link) => (
+          <p key={link.href}>
+            <a href={link.href}>{link.label}</a>
+          </p>
+        ))}
+      </article>
+      <SiteNav />
+    </main>
+  );
+}
 
 export default function SeoLayer({ app }: { app: AppKey | null }) {
   const Content = app ? CONTENT[app] : Home;

@@ -243,10 +243,7 @@ export const resumeProjectBreakdowns: ResumeProjectBreakdown[] = [
       "Railway",
       "Firebase Auth",
       "Gemini AI",
-      "ElevenLabs",
       "OpenStates v3",
-      "Google Civic API",
-      "Brave Search",
       "Zustand 5",
       "TanStack Query 5",
       "MSW 2",
@@ -259,18 +256,17 @@ export const resumeProjectBreakdowns: ResumeProjectBreakdown[] = [
 Pinpoint Backend (Express / TypeScript)
   |- jose (JWKS): verifies Firebase ID tokens via Google public keys
   |- Prisma + PostgreSQL (Railway)
-  |- Gemini chat + TTS proxy
-  |- Google Custom Search proxy (6hr cache, rate-limited)
+  |- Gemini vote suggestions, built from bill IDs on the server
   '- OpenStates v3 proxy`,
     keyFeatures: [
-      "Browse US elected officials and legislation by state, party, and role with interactive maps.",
-      "AI chat with officials using SSE streaming, personality modes, and ElevenLabs TTS.",
-      "Political alignment surveys (PAI, Sparkle, Philosophy, Readiness) with persistent scoring.",
-      "Three-page swipe dashboard for civic readiness, local reps and voting records, and survey onboarding.",
-      "Location-based community zones plus favorites and voting for bills and officials.",
-      "Deep linking (pinpointapp://) across core content types.",
+      "A roster of your federal and state officials, with their voting records and sponsored bills.",
+      "Federal and state bills with plain-English summaries, progress, committee meetings and local search.",
+      "Bill Match: vote on bills one card at a time, then see how you compare with your officials.",
+      "AI Vote Assist: suggested votes with reasons, none of them cast without approval.",
+      "Letters to one official or a whole delegation, handed to your own mail app.",
+      "Political affiliation and philosophy surveys, scored and saved to your account.",
       "Web admin dashboard for user management, moderation, and analytics.",
-      "CI/CD with GitHub Actions plus Husky and lint-staged.",
+      "Quality gates on every commit and push: lint, types, the full test suite and a secret scan.",
       "React Compiler (experimental) and New Architecture enabled.",
     ],
     databaseModels: [
@@ -278,10 +274,7 @@ Pinpoint Backend (Express / TypeScript)
       "Vote",
       "Favorite",
       "PaiSurvey",
-      "SparkleSurvey",
       "PhilosophySurvey",
-      "ReadinessSurvey",
-      "ReadinessSurveyHistory",
       "CommunityMember",
       "ModerationItem",
       "ModerationAction",

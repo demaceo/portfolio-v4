@@ -3,12 +3,18 @@
 import { useState, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { ModalsState, ModalActions } from "@/lib/types";
-import { APP_PATHS, appKeyForPath, type AppKey } from "@/lib/constants/appRoutes";
+import {
+    APP_PATHS,
+    appKeyForPath,
+    caseStudyPath,
+    caseStudySlugForPath,
+    type AppKey,
+} from "@/lib/constants/appRoutes";
 
 // The four full-screen AppViews aren't stored here: whether one is open is read off the URL
 // (see `openApp` below), so they can't drift apart from the address bar or the Back button.
 type AppShowKey = 'showAboutMe' | 'showSkillset' | 'showProjects' | 'showScrapbook';
-type LocalModalState = Omit<ModalsState, AppShowKey>;
+type LocalModalState = Omit<ModalsState, AppShowKey | 'caseStudySlug'>;
 
 const initialModalState: LocalModalState = {
     showContactForm: false,
@@ -53,6 +59,7 @@ export function useModalState() {
     const pathname = usePathname();
     const hydrated = useHydrated();
     const openApp = hydrated ? appKeyForPath(pathname) : null;
+    const caseStudySlug = hydrated ? caseStudySlugForPath(pathname) : null;
 
     const modalState = useMemo<ModalsState>(() => ({
         ...localState,
@@ -60,7 +67,8 @@ export function useModalState() {
         showSkillset: openApp === 'skillset',
         showProjects: openApp === 'projects',
         showScrapbook: openApp === 'scrapbook',
-    }), [localState, openApp]);
+        caseStudySlug,
+    }), [localState, openApp, caseStudySlug]);
 
     const setShowContactForm = useCallback((show: boolean) => {
         setModalState(prev => ({ ...prev, showContactForm: show }));
@@ -90,6 +98,12 @@ export function useModalState() {
     const setShowSkillset = useCallback((show: boolean) => setAppOpen('skillset', show), [setAppOpen]);
     const setShowProjects = useCallback((show: boolean) => setAppOpen('projects', show), [setAppOpen]);
     const setShowScrapbook = useCallback((show: boolean) => setAppOpen('scrapbook', show), [setAppOpen]);
+
+    // A case study is a page inside Projects, so closing one goes back to Projects, not home.
+    const setCaseStudySlug = useCallback((slug: string | null) => {
+        if (slug) navigateTo(caseStudyPath(slug));
+        else if (caseStudySlugForPath(window.location.pathname)) navigateTo(APP_PATHS.projects);
+    }, []);
 
     const setShowResume = useCallback((show: boolean) => {
         setModalState(prev => ({ ...prev, showResume: show }));
@@ -144,6 +158,7 @@ export function useModalState() {
         setShowProjects,
         setShowDocumentary,
         setShowScrapbook,
+        setCaseStudySlug,
         setShowContactNotification,
         setSelectedServiceId,
         setSelectedProjectId,

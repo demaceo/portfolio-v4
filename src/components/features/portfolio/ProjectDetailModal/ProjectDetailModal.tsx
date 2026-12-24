@@ -49,6 +49,7 @@ interface ProjectDetailModalProps {
   projects: Pick<Project, "id" | "name">[];
   onBack: () => void;
   onOpenDeepDive: (deepDiveKey?: string) => void;
+  onOpenCaseStudy: (slug: string) => void;
   onNext: () => void;
   onPrev: () => void;
   onSelect: (id: number) => void;
@@ -66,6 +67,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   projects,
   onBack,
   onOpenDeepDive,
+  onOpenCaseStudy,
   onNext,
   onPrev,
   onSelect,
@@ -288,11 +290,15 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           )}
 
           <div className={styles.actions}>
-            {project.deepDiveKey && (
+            {(project.caseStudySlug || project.deepDiveKey) && (
               <button
                 type="button"
                 className={styles.secondaryBtn}
-                onClick={swipeGuard(() => onOpenDeepDive(project.deepDiveKey))}
+                onClick={swipeGuard(() =>
+                  project.caseStudySlug
+                    ? onOpenCaseStudy(project.caseStudySlug)
+                    : onOpenDeepDive(project.deepDiveKey)
+                )}
               >
                 Read case study
               </button>

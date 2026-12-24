@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { APP_ROUTES } from "@/lib/constants/appRoutes";
+import { caseStudies } from "@/data/caseStudies";
+import { APP_ROUTES, caseStudyPath } from "@/lib/constants/appRoutes";
 import { SITE_URL } from "@/lib/constants/site";
 
 /**
- * Served at /sitemap.xml: the home page plus every app route marked `indexable` in APP_ROUTES,
- * so adding an app there adds it here.
+ * Served at /sitemap.xml: the home page, every app route marked `indexable` in APP_ROUTES and
+ * every case study, so adding one there adds it here.
  *
  * Deliberately left out:
  *  - `/scrapbook`: photos and captions, `indexable: false` (it is also `noindex`).
@@ -17,6 +18,10 @@ import { SITE_URL } from "@/lib/constants/site";
  * Google to ignore that field too.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", ...APP_ROUTES.filter((route) => route.indexable).map((route) => route.path)];
+  const paths = [
+    "/",
+    ...APP_ROUTES.filter((route) => route.indexable).map((route) => route.path),
+    ...caseStudies.map((study) => caseStudyPath(study.slug)),
+  ];
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
 }

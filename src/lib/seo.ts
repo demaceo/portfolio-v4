@@ -21,14 +21,19 @@ const OG_IMAGE = {
  * Next replaces `openGraph` wholesale when a page sets its own (nested fields are not merged),
  * so every place that sets one has to repeat the image. This is that one place.
  */
-export function siteOpenGraph(title: string, description: string, path?: string): Metadata["openGraph"] {
+export function siteOpenGraph(
+  title: string,
+  description: string,
+  path?: string,
+  image: typeof OG_IMAGE = OG_IMAGE
+): Metadata["openGraph"] {
   return {
     type: "website",
     siteName: SITE_NAME,
     title,
     description,
     ...(path ? { url: path } : {}),
-    images: [OG_IMAGE],
+    images: [image],
   };
 }
 
@@ -39,6 +44,8 @@ interface PageMetadataInput {
   /** Path of this page, used for the canonical link and `og:url`. Resolved against `metadataBase`. */
   path: string;
   indexable?: boolean;
+  /** Link-preview image, 1200x630. Defaults to the site's own. */
+  image?: typeof OG_IMAGE;
 }
 
 export function pageMetadata({
@@ -46,13 +53,18 @@ export function pageMetadata({
   description = SITE_DESCRIPTION,
   path,
   indexable = true,
+  image,
 }: PageMetadataInput): Metadata {
   return {
     title: title ?? { absolute: SITE_TITLE },
     description,
     alternates: { canonical: path },
     ...(indexable ? {} : { robots: { index: false, follow: true } }),
-    openGraph: siteOpenGraph(title ? `${title} | ${SITE_NAME}` : SITE_TITLE, description, path),
+    openGraph: siteOpenGraph(title ? `${title} | ${SITE_NAME}` : SITE_TITLE, description, path, image),
+    // Without this a page keeps the root layout's Twitter card, which shows the site's image.
+    ...(image
+      ? { twitter: { card: "summary_large_image", title: title ?? SITE_TITLE, description, images: [image] } }
+      : {}),
   };
 }
 

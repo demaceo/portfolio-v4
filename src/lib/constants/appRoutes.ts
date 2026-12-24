@@ -65,10 +65,26 @@ export const APP_ROUTES: readonly AppRoute[] = [
   },
 ];
 
-/** Which app a pathname belongs to, tolerating a trailing slash. Null for `/` and anything else. */
+const withoutTrailingSlash = (pathname: string) =>
+  pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+
+/** A project's case study is a page inside the Projects app: `/projects/pinpoint`. */
+export const caseStudyPath = (slug: string) => `${APP_PATHS.projects}/${slug}`;
+
+/** The case study a pathname opens, if any. Unknown slugs 404 on the server, so they never get here. */
+export function caseStudySlugForPath(pathname: string | null | undefined): string | null {
+  if (!pathname) return null;
+  const [, app, slug, ...rest] = withoutTrailingSlash(pathname).split("/");
+  return `/${app}` === APP_PATHS.projects && slug && rest.length === 0 ? slug : null;
+}
+
+/**
+ * Which app a pathname belongs to, tolerating a trailing slash. A case study belongs to Projects,
+ * which stays open underneath it. Null for `/` and anything else.
+ */
 export function appKeyForPath(pathname: string | null | undefined): AppKey | null {
   if (!pathname) return null;
-  const normalized =
-    pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  if (caseStudySlugForPath(pathname)) return "projects";
+  const normalized = withoutTrailingSlash(pathname);
   return APP_ROUTES.find((route) => route.path === normalized)?.key ?? null;
 }

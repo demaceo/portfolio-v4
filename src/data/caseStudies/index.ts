@@ -1,0 +1,13 @@
+import { pinpoint } from "./pinpoint";
+import type { CaseStudy, ScreenTheme } from "./types";
+
+export type * from "./types";
+
+/** Every published case study. A slug here gets a page at /projects/<slug> and a sitemap entry. */
+export const caseStudies: readonly CaseStudy[] = [pinpoint];
+
+export const getCaseStudy = (slug: string | null | undefined) =>
+  caseStudies.find((study) => study.slug === slug);
+
+export const screenSrc = (slug: string, screenId: string, theme: ScreenTheme) =>
+  `/case-studies/${slug}/${screenId}-${theme}.webp`;

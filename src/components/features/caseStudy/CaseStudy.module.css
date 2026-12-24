@@ -1,0 +1,776 @@
+/* ==========================================================================
+   Case study (/projects/<slug>): one long page inside an AppView.
+   .page is the scroller and a size container, so the sticky phone can size
+   itself to the desktop "monitor" (cqh) rather than the browser window.
+   Colors are --gl- tokens, so light/dark follow the OS; --cs-from/--cs-to are
+   the product's own hues, used for rules and markers only, never for text.
+   ========================================================================== */
+
+.page {
+  --radius: 10px;
+  --gutter: clamp(20px, 5cqw, 72px);
+  --max: 1120px;
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container-type: size;
+  background: var(--gl-surface-solid);
+  color: var(--gl-text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page h2,
+.page h3,
+.page h4,
+.page p,
+.page ul,
+.page ol,
+.page dl,
+.page dd,
+.page figure {
+  margin: 0;
+}
+
+.page h2 {
+  font-size: clamp(28px, 3.4cqw, 40px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.page h3 {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.page p,
+.page li,
+.page dd {
+  color: var(--gl-muted);
+  text-wrap: pretty;
+}
+
+.page section:focus {
+  outline: none;
+}
+
+/* --- Phone ---------------------------------------------------------------- */
+
+.phone {
+  position: relative;
+  width: var(--phone-w, 300px);
+  padding: calc(var(--phone-w, 300px) * 0.028);
+  border-radius: calc(var(--phone-w, 300px) * 0.145);
+  background: #101114;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 30px 60px -18px rgba(10, 14, 24, 0.45),
+    0 8px 20px rgba(10, 14, 24, 0.16);
+}
+
+.phoneScreen {
+  position: relative;
+  aspect-ratio: 393 / 852;
+  border-radius: calc(var(--phone-w, 300px) * 0.12);
+  overflow: hidden;
+  background: #0b0d12;
+}
+
+.screenImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.screenOn,
+.screenOff {
+  transition: opacity 0.35s ease;
+}
+
+.screenOff {
+  opacity: 0;
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 4cqw, 64px);
+  align-items: center;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  min-height: 100cqh;
+  margin-inline: auto;
+  padding: 40px var(--gutter);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.kicker {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gl-accent) !important;
+}
+
+.page .title {
+  margin-top: 8px;
+  font-size: clamp(38px, 5.6cqw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: 3px;
+  margin: 20px 0 18px;
+  background: linear-gradient(90deg, var(--cs-from), var(--cs-to));
+}
+
+.lede {
+  max-width: 34em;
+}
+
+.lede + .lede {
+  margin-top: 8px !important;
+  color: var(--gl-text) !important;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.primaryLink {
+  background: var(--gl-accent);
+  color: var(--gl-on-accent);
+}
+
+.primaryLink:hover {
+  background: var(--gl-accent-hover);
+}
+
+.secondaryLink {
+  background: var(--gl-chip);
+  color: var(--gl-text);
+}
+
+.secondaryLink:hover {
+  background: var(--gl-handle);
+}
+
+.page button:focus-visible,
+.page a:focus-visible {
+  outline: 2px solid var(--gl-focus);
+  outline-offset: 2px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: 26px !important;
+  padding-top: 18px;
+  border-top: 1px solid var(--gl-sep);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.facts dt {
+  color: var(--gl-faint);
+}
+
+.facts dd {
+  color: var(--gl-text);
+  font-weight: 600;
+}
+
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 16px;
+}
+
+.jumps button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gl-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.heroArt {
+  --phone-w: min(290px, 25cqw, calc((100cqh - 90px) * 0.45));
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.heroFront {
+  z-index: 1;
+  margin-left: calc(var(--phone-w) * -0.42);
+  margin-top: 34px;
+}
+
+.heroBack {
+  align-self: flex-start;
+}
+
+/* --- Section scaffolding -------------------------------------------------- */
+
+.section,
+.prose {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(48px, 8cqw, 96px) var(--gutter) 0;
+}
+
+.sectionHead {
+  max-width: 640px;
+}
+
+.sectionHead p {
+  margin-top: 12px;
+}
+
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px clamp(24px, 5cqw, 72px);
+}
+
+.prose > div {
+  max-width: 38em;
+  font-size: 19px;
+}
+
+.prose p + p {
+  margin-top: 16px;
+}
+
+.prose h3,
+.iteration h3 {
+  margin-top: 28px;
+  font-size: 17px;
+}
+
+.prose ul,
+.iteration ul {
+  margin-top: 8px;
+  padding-left: 1.1em;
+  font-size: 17px;
+}
+
+.prose li + li,
+.iteration li + li {
+  margin-top: 6px;
+}
+
+/* --- Walkthrough ---------------------------------------------------------- */
+
+.walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  gap: clamp(24px, 6cqw, 88px);
+}
+
+.stage {
+  --phone-w: min(310px, calc((100cqh - 118px) * 0.45));
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stepCount {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gl-faint) !important;
+}
+
+.chapter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 20px 0 12px;
+  background: linear-gradient(var(--gl-surface-solid) 78%, transparent);
+  color: var(--gl-accent);
+}
+
+.stepList {
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  min-height: 62cqh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 24px;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gl-sep);
+}
+
+.step h4 {
+  font-size: clamp(22px, 2.4cqw, 28px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--gl-text);
+}
+
+.step p {
+  margin-top: 10px;
+  max-width: 30em;
+}
+
+.step[data-active="true"]::before {
+  background: linear-gradient(var(--cs-from), var(--cs-to));
+}
+
+.themeSwitch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--gl-seg-bg);
+}
+
+.themeSwitch button {
+  min-width: 72px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gl-muted);
+  cursor: pointer;
+}
+
+.themeSwitch button[aria-pressed="true"] {
+  background: var(--gl-seg-on);
+  color: var(--gl-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* --- Hotspots ------------------------------------------------------------- */
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+/* 44px target around a 26px marker. */
+.marker {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.marker span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffd84d;
+  box-shadow: 0 0 0 3px rgba(20, 16, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1c1600;
+  transition: transform 0.18s ease;
+}
+
+.marker:hover span,
+.marker[aria-expanded="true"] span {
+  transform: scale(1.16);
+}
+
+.page .marker:focus-visible {
+  outline: 2px solid #ffd84d;
+  outline-offset: -6px;
+}
+
+.noteSlot {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  right: 5%;
+  pointer-events: none;
+}
+
+.noteSlot[data-place="top"] {
+  top: 4%;
+}
+
+.noteSlot[data-place="bottom"] {
+  bottom: 4%;
+}
+
+.note {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: #ffd84d;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1c1600;
+  pointer-events: auto;
+  animation: noteIn 0.2s ease;
+}
+
+.page .note p {
+  margin-top: 4px;
+  max-width: none;
+  color: inherit;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* --- Decisions ------------------------------------------------------------ */
+
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(20px, 3cqw, 40px);
+  margin-top: 36px;
+}
+
+.decision {
+  font-size: 16px;
+}
+
+.crop {
+  aspect-ratio: 393 / 230;
+  border-radius: var(--radius);
+  background-color: #0b0d12;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px var(--gl-sep);
+}
+
+.decision h3 {
+  margin-top: 18px;
+}
+
+.decision p {
+  margin-top: 8px;
+}
+
+.decision .easier {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gl-sep);
+  font-size: 15px;
+}
+
+.easier strong {
+  display: block;
+  color: var(--gl-text);
+}
+
+/* --- Before / after ------------------------------------------------------- */
+
+.iteration {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 6cqw, 88px);
+  align-items: center;
+}
+
+.page .stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 18px 0 16px;
+}
+
+.stat strong {
+  font-size: clamp(44px, 6cqw, 68px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--gl-text);
+}
+
+.stat span {
+  flex: 1 1 200px;
+  line-height: 1.35;
+}
+
+.iteration p + p {
+  margin-top: 12px;
+}
+
+.compare {
+  --phone-w: min(300px, 74cqw, calc((100cqh - 130px) * 0.45));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.beforeImage {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #ffd84d;
+}
+
+.divider::after {
+  content: "\2194";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: #ffd84d;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1600;
+}
+
+/* The input covers the screen and is invisible; the divider is what people see. pan-y keeps
+   the page scrollable when a finger lands on it. */
+.compareInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.phone:has(.compareInput:focus-visible) {
+  outline: 3px solid var(--gl-focus);
+  outline-offset: 4px;
+}
+
+.compareLabels {
+  display: flex;
+  justify-content: space-between;
+  width: var(--phone-w);
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.compare figcaption {
+  max-width: 300px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gl-faint);
+}
+
+/* --- Engineering, footer -------------------------------------------------- */
+
+.engineering {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(24px, 5cqw, 72px);
+  margin-top: 28px !important;
+}
+
+.engineering dt {
+  font-weight: 650;
+}
+
+.engineering dd {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  max-width: var(--max);
+  margin: clamp(48px, 8cqw, 96px) auto 0;
+  padding: 24px var(--gutter) 48px;
+}
+
+.footer p {
+  flex: 1 1 320px;
+  max-width: 46em;
+  font-size: 14px;
+  color: var(--gl-faint);
+}
+
+/* --- Narrow: same breakpoint as STACKED_QUERY in Walkthrough.tsx ----------- */
+
+@media (max-width: 860px) {
+  .page {
+    font-size: 16px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    min-height: 0;
+    padding-block: 28px 0;
+  }
+
+  .heroArt {
+    --phone-w: min(230px, 50cqw);
+    /* Cropped by .hero: enough of the screens to show what this is, without a long scroll. */
+    max-height: 360px;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .prose,
+  .iteration {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose > div {
+    font-size: 17px;
+  }
+
+  .walkthrough {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Only the theme switch is left in here. It isn't sticky: floating, it covered the text. */
+  .stage {
+    order: -1;
+    position: static;
+    height: auto;
+    align-self: flex-start;
+    margin-top: 20px;
+  }
+
+  .chapter {
+    position: static;
+    padding-top: 32px;
+  }
+
+  .step {
+    --phone-w: min(300px, 74cqw);
+    min-height: 0;
+    padding: 0 0 48px 18px;
+  }
+
+  .stepPhone {
+    margin: 20px auto 0;
+  }
+
+  .decisions,
+  .engineering {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screenOn,
+  .screenOff,
+  .marker span,
+  .primaryLink,
+  .secondaryLink {
+    transition: none;
+  }
+
+  .note {
+    animation: none;
+  }
+}
