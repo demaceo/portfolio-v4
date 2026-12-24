@@ -24,7 +24,7 @@ sources:
   - code: src/components/layout/LandingPage/components/SearchButton.tsx
   - code: src/data/DemaceoResume.tsx
   - code: public/resume/Demaceo_Vincent_Howard_Resume.pdf
-verified_at: eb72dba
+verified_at: 6c942e7
 ---
 
 # Glass overlays
