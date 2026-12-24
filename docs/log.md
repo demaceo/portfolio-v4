@@ -183,3 +183,8 @@ Append-only. Newest entries at the bottom.
   `onKeyDown` on `ModalFrame`/`ModalShell`; ignored while the card is closing; `@use-gesture`'s
   keyboard drag turned off (Shift+→ went back a project).
 - [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
+
+## [2026-12-24] fix | More tab carousel: highlight and focus stay together
+
+- `ProjectCoverflow.tsx`: `@use-gesture`'s keyboard drag turned off, as in the project card.
+  Trap extended in [[project-detail-modal]].

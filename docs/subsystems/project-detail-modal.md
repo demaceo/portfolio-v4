@@ -8,8 +8,9 @@ sources:
   - code: src/components/features/portfolio/ProjectDetailModal/ProjectDetailModal.module.css
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
+  - code: src/components/features/portfolio/ProjectsAppView/ProjectCoverflow.tsx
   - code: src/data/projects.ts
-verified_at: eb72dba
+verified_at: 8ea9730
 ---
 
 # Project detail modal
@@ -48,7 +49,9 @@ whose label and icon come from `linkType`. [[seo-indexing]]'s `SeoLayer` mirrors
 
 > ⚠️ Keep `pointer: { keys: false }` on the swipe gesture. By default `@use-gesture` also emulates
 > drags from arrow keys: Shift+→ inside the card counts as a 100px drag to the right and goes to the
-> *previous* project, bypassing the handler's modifier check.
+> *previous* project, bypassing the handler's modifier check. The More tab's carousel
+> (`ProjectCoverflow.tsx`) needs the same setting: without it, Shift+arrow or a held arrow steps the
+> highlighted card back while keyboard focus moves on.
 
 > ⚠️ On phones three labelled pills truncate each other, so `.webBtn` drops to a 50px globe button
 > (its `aria-label` names the project). Keep any further action icon-only on phones, or move the
