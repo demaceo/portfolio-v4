@@ -128,7 +128,14 @@ const ProjectCoverflow: React.FC<ProjectCoverflowProps> = ({
     {
       target: viewportRef,
       eventOptions: { passive: true },
-      drag: { axis: "x", filterTaps: true, swipe: { distance: SWIPE_DISTANCE, velocity: 0.3 } },
+      drag: {
+        axis: "x",
+        filterTaps: true,
+        swipe: { distance: SWIPE_DISTANCE, velocity: 0.3 },
+        // Off, or arrow keys also emulate a drag: Shift+arrow or a held arrow
+        // would step the active card back while focus moves on (handleKeyDown).
+        pointer: { keys: false },
+      },
     }
   );
 
