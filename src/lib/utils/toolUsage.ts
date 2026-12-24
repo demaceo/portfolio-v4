@@ -8,7 +8,7 @@ export interface ToolUsageService {
 export interface ToolUsageProject {
   id: number;
   name: string;
-  link: string;
+  link?: string;
 }
 
 export interface ToolUsage {

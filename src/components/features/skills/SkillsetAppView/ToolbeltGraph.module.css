@@ -398,6 +398,11 @@
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
+/* A project with nothing public to open: a label, so no pointer or hover. */
+span.toolCardChip {
+  pointer-events: none;
+}
+
 .toolCardChip svg {
   margin-right: 6px;
 }

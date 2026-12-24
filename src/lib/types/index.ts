@@ -17,7 +17,9 @@ export interface Project {
     image?: string | StaticImageData;
     name: string;
     description: string;
-    link: string;
+    /** Where the primary action goes. Omit it when there is nothing public to open (an unlisted
+     *  app, a private repo): every consumer then drops the link instead of pointing at a 404. */
+    link?: string;
     highlights?: string[];
     stackPreview?: string[];
     deepDiveKey?: string;

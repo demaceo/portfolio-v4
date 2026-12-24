@@ -8,8 +8,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Real-time translation app combining Gemini Live speech translation, multilingual TTS, and location-based social conversation zones.",
-    link: "https://apps.apple.com/app/id6759472914",
-    linkType: "appstore",
+    // App Store page was 404 on 2026-12-24. Restore once it is public:
+    // link: "https://apps.apple.com/app/id6759472914", linkType: "appstore",
     deepDiveKey: "yap-united",
     stackPreview: [
       "React Native",
@@ -54,9 +54,10 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Civic engagement app: see how your elected officials voted, compare their votes with your own, and write to them. AI can suggest answers, but every vote stays yours.",
-    link: "https://apps.apple.com/app/id6759683874",
-    linkType: "appstore",
-    webLink: "https://pinpoint.demaceo.com",
+    // App Store page was 404 on 2026-12-24. Once it is public, make it `link` with linkType
+    // "appstore" (https://apps.apple.com/app/id6759683874) and move the web app to `webLink`.
+    link: "https://pinpoint.demaceo.com",
+    linkType: "website",
     deepDiveKey: "pinpoint",
     caseStudySlug: "pinpoint",
     stackPreview: ["React Native", "Expo SDK 54", "Express", "PostgreSQL"],
@@ -77,7 +78,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Free React Native app that surfaces verified, open US class action settlements, checks user eligibility, and helps fill the official claim form, never auto-submitting on a user's behalf.",
-    link: "https://github.com/demaceo/stlmnt",
+    // The repo is private, so visitors get a 404. Restore if it goes public:
+    // link: "https://github.com/demaceo/stlmnt",
     stackPreview: ["React Native", "Expo", "Firebase", "TypeScript"],
     highlights: [
       "Ingestion workers scrape FTC, JND, Atticus, Simpluris, and Kroll feeds into a curation queue.",
@@ -97,8 +99,8 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Privacy-first consumer intelligence platform that processes personal data on-device and generates secure behavioral analytics.",
-    link: "https://apps.apple.com/app/id6754859483",
-    linkType: "appstore",
+    // App Store page was 404 on 2026-12-24. Restore once it is public:
+    // link: "https://apps.apple.com/app/id6754859483", linkType: "appstore",
     deepDiveKey: "payback",
     stackPreview: ["React Native", "Node.js", "PostgreSQL", "Gemini 2.5 Pro"],
     highlights: [

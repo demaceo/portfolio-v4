@@ -124,7 +124,7 @@ function Projects() {
       {projects.map((project) => (
         <article key={project.id}>
           <h2>
-            <a href={project.link}>{project.name}</a>
+            {project.link ? <a href={project.link}>{project.name}</a> : project.name}
           </h2>
           {project.yearRange && <p>{project.yearRange}</p>}
           <p>{project.description}</p>
