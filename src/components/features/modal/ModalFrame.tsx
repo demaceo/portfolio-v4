@@ -39,6 +39,7 @@ const ModalFrame: React.FC<ModalFrameProps> = ({
   titleId,
   presentation = "window",
   eyebrow,
+  onKeyDown,
 }) => {
   const generatedId = useId().replace(/:/g, "");
   const resolvedTitleId = titleId ?? `modal-title-${generatedId}`;
@@ -49,6 +50,7 @@ const ModalFrame: React.FC<ModalFrameProps> = ({
     <ModalShell
       onClose={onClose}
       titleId={resolvedTitleId}
+      onKeyDown={onKeyDown}
       motionPreset={asSheet ? "sheet" : "pop"}
       overlayClassName={`${styles.overlay} ${asSheet ? styles.overlaySheet : ""}`}
       dialogClassName={[

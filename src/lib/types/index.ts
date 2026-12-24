@@ -1,5 +1,5 @@
 import { StaticImageData } from 'next/image';
-import type { ReactNode, RefObject } from "react";
+import type { KeyboardEventHandler, ReactNode, RefObject } from "react";
 
 export interface AboutMePill {
     label: string;
@@ -108,6 +108,9 @@ export interface ModalShellProps {
     /** Element to focus on open instead of the dialog container (e.g. a
      *  search input). */
     initialFocusRef?: RefObject<HTMLElement | null>;
+    /** Keys pressed anywhere in the dialog, including on the dialog itself
+     *  (which holds focus on open). Only called while it is the topmost overlay. */
+    onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
 }
 
 export interface ModalFrameProps {
@@ -123,6 +126,8 @@ export interface ModalFrameProps {
     /** Small line left of the close button (e.g. "Projects › Pinpoint").
      *  Defaults to `title`. */
     eyebrow?: ReactNode;
+    /** See ModalShellProps.onKeyDown. */
+    onKeyDown?: ModalShellProps["onKeyDown"];
 }
 
 export interface AppViewProps {
