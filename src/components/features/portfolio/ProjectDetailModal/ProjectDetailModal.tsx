@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { useGesture } from "@use-gesture/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -72,6 +72,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 }) => {
   const detailRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const isPresent = useIsPresent();
   // Guards taps/clicks (primary CTA, case study, dots) from also firing right
   // as a swipe releases over them: same idiom as the coverflow card guard.
   const lastDragEndAt = useRef(0);
@@ -91,7 +92,14 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     {
       target: detailRef,
       eventOptions: { passive: true },
-      drag: { axis: "x", filterTaps: true, swipe: { distance: SWIPE_DISTANCE, velocity: 0.3 } },
+      drag: {
+        axis: "x",
+        filterTaps: true,
+        swipe: { distance: SWIPE_DISTANCE, velocity: 0.3 },
+        // Off, or arrow keys also emulate a drag: Shift+→ would read as a
+        // 100px drag right and go to the previous project (see onKeyDown).
+        pointer: { keys: false },
+      },
     }
   );
 
@@ -100,9 +108,13 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     fn();
   };
 
-  // ←/→ anywhere inside the modal move between projects, like the Services
-  // carousel. Ignored while typing or when a modifier is held.
+  // ←/→ anywhere in the modal move between projects, like the Services
+  // carousel. Passed to ModalFrame, not .detail: the dialog element around
+  // .detail holds focus on open and after every project change. Ignored while
+  // typing or when a modifier is held, and during the exit animation, when a
+  // key would reopen the card that is closing.
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!isPresent) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const tag = (e.target as HTMLElement).tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -129,8 +141,9 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
       eyebrow={<>Projects&nbsp;&nbsp;›&nbsp;&nbsp;{project.name}</>}
       titleId="project-detail-title"
       closeAriaLabel="Back to projects"
+      onKeyDown={onKeyDown}
     >
-      <div className={styles.detail} ref={detailRef} onKeyDown={onKeyDown}>
+      <div className={styles.detail} ref={detailRef}>
         <div className={styles.plate} data-media={mediaKind}>
           {/* framer-motion owns this element's transform (shared layoutId
               with the coverflow card), so it's positioned with offsets only.
