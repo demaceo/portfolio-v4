@@ -100,6 +100,21 @@ main.sphere-main {
   outline: none;
 }
 
+/* Two-tone and inside the tile: an outer outline gets clipped by the 3D
+   transform, and a single colour can vanish against the photo. */
+.item__image:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px #1d1d1f, inset 0 0 0 6px #fff;
+  pointer-events: none;
+}
+
+.viewer .enlarge:focus {
+  outline: none;
+}
+
 .item__image img {
   width: 100%;
   height: 100%;

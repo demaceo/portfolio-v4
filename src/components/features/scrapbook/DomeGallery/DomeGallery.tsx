@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, useCallback } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useGesture } from "@use-gesture/react";
 import Image from "next/image";
+import {
+  isTopmostOverlay,
+  popOverlay,
+  pushOverlay,
+} from "@/lib/utils/overlayStack";
 import {
   optimizedImageSrc,
   DOME_ENLARGED_WIDTH,
@@ -155,6 +161,8 @@ function computeItemBaseRotation(
   return { rotateX, rotateY };
 }
 
+const FOCUS_TURN_MS = 300;
+
 export default function DomeGallery({
   images = DEFAULT_IMAGES,
   fit = 0.5,
@@ -194,12 +202,20 @@ export default function DomeGallery({
   const draggingRef = useRef(false);
   const movedRef = useRef(false);
   const inertiaRAF = useRef<number | null>(null);
+  // Where a keyboard-focus turn will end, or null when none is running.
+  const turnTargetRef = useRef<number | null>(null);
+  const restoringFocusRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const openingRef = useRef(false);
   const openStartedAtRef = useRef(0);
   const lastDragEndAt = useRef(0);
 
   const scrollLockedRef = useRef(false);
+  // While a photo is open it is the topmost overlay, so Escape and Tab belong to
+  // it and not to the app window around the gallery.
+  const overlayId = useRef(Symbol("dome-gallery-photo")).current;
+
   const lockScroll = useCallback(() => {
     if (scrollLockedRef.current) return;
     scrollLockedRef.current = true;
@@ -323,7 +339,42 @@ export default function DomeGallery({
       cancelAnimationFrame(inertiaRAF.current);
       inertiaRAF.current = null;
     }
+    turnTargetRef.current = null;
   }, []);
+
+  const setRotationY = useCallback((y: number) => {
+    rotationRef.current = { x: rotationRef.current.x, y };
+    applyTransform(rotationRef.current.x, y);
+  }, []);
+
+  /** Turn the globe sideways, the short way round, until `y` is reached. */
+  const turnTo = useCallback(
+    (y: number) => {
+      stopInertia();
+      if (prefersReducedMotion) {
+        setRotationY(y);
+        return;
+      }
+      const from = rotationRef.current.y;
+      const delta = wrapAngleSigned(y - from);
+      const startedAt = performance.now();
+      turnTargetRef.current = y;
+      const step = (now: number) => {
+        const t = clamp((now - startedAt) / FOCUS_TURN_MS, 0, 1);
+        if (t === 1) {
+          inertiaRAF.current = null;
+          turnTargetRef.current = null;
+          setRotationY(y);
+          return;
+        }
+        const eased = 1 - Math.pow(1 - t, 3);
+        setRotationY(wrapAngleSigned(from + delta * eased));
+        inertiaRAF.current = requestAnimationFrame(step);
+      };
+      inertiaRAF.current = requestAnimationFrame(step);
+    },
+    [prefersReducedMotion, setRotationY, stopInertia]
+  );
 
   const startInertia = useCallback(
     (vx: number, vy: number) => {
@@ -443,7 +494,13 @@ export default function DomeGallery({
         }
       },
     },
-    { target: mainRef, eventOptions: { passive: true } }
+    {
+      target: mainRef,
+      eventOptions: { passive: true },
+      // Off, or arrow keys also emulate a drag: key events have no clientX, so
+      // the rotation becomes NaN and the globe breaks until it is reopened.
+      drag: { pointer: { keys: false } },
+    }
   );
 
   const openItemFromElement = useCallback(
@@ -521,8 +578,18 @@ export default function DomeGallery({
       // the size it's actually displayed at.
       img.src = optimizedImageSrc(rawSrc, DOME_ENLARGED_WIDTH, 80);
       img.decoding = "async";
+      img.alt = ""; // the dialog around it carries the name
       overlay.appendChild(img);
+      overlay.tabIndex = -1;
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        el.getAttribute("aria-label") || "Open image"
+      );
       viewerRef.current!.appendChild(overlay);
+      pushOverlay(overlayId);
+      overlay.focus({ preventScroll: true });
 
       const tx0 = tileR.left - frameR.left;
       const ty0 = tileR.top - frameR.top;
@@ -578,7 +645,42 @@ export default function DomeGallery({
       openedImageWidth,
       openedImageHeight,
       enlargeTransitionMs,
+      overlayId,
     ]
+  );
+
+  const onTileKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); // Space would scroll the page
+      if (e.repeat || draggingRef.current || openingRef.current) return;
+      // Finish a turn first, so the photo grows from where its tile ends up.
+      const turnTarget = turnTargetRef.current;
+      stopInertia();
+      if (turnTarget !== null) setRotationY(turnTarget);
+      openItemFromElement(e.currentTarget);
+    },
+    [openItemFromElement, setRotationY, stopInertia]
+  );
+
+  // Most tiles are on the far side of the globe, so bring a tabbed-to tile to
+  // the front. Mouse focus and focus returned after closing a photo stay put.
+  const onTileFocus = useCallback(
+    (e: React.FocusEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      if (restoringFocusRef.current || draggingRef.current) return;
+      if (!el.matches(":focus-visible")) return;
+      const parent = el.parentElement as HTMLElement;
+      const { rotateY } = computeItemBaseRotation(
+        getDataNumber(parent, "offsetX", 0),
+        getDataNumber(parent, "offsetY", 0),
+        getDataNumber(parent, "sizeX", 2),
+        getDataNumber(parent, "sizeY", 2),
+        segments
+      );
+      turnTo(wrapAngleSigned(-rotateY));
+    },
+    [segments, turnTo]
   );
 
   const onTileClick = useCallback(
@@ -616,6 +718,12 @@ export default function DomeGallery({
     const scrim = scrimRef.current;
     if (!scrim) return;
 
+    const restoreFocus = (el: HTMLElement) => {
+      restoringFocusRef.current = true;
+      el.focus({ preventScroll: true });
+      restoringFocusRef.current = false;
+    };
+
     const close = () => {
       if (performance.now() - openStartedAtRef.current < 250) return;
 
@@ -642,6 +750,8 @@ export default function DomeGallery({
         focusedElRef.current = null;
         rootRef.current?.removeAttribute("data-enlarging");
         openingRef.current = false;
+        popOverlay(overlayId);
+        restoreFocus(el);
         unlockScroll();
         return;
       }
@@ -718,6 +828,8 @@ export default function DomeGallery({
           (el.style as any).zIndex = 0;
           focusedElRef.current = null;
           rootRef.current?.removeAttribute("data-enlarging");
+          popOverlay(overlayId);
+          restoreFocus(el);
 
           requestAnimationFrame(() => {
             parent.style.transition = "";
@@ -748,21 +860,25 @@ export default function DomeGallery({
 
     scrim.addEventListener("click", close);
     const onKey = (e: KeyboardEvent) => {
+      if (!isTopmostOverlay(overlayId)) return;
       if (e.key === "Escape") close();
+      // Nothing else in the open photo can take focus, so keep it there.
+      else if (e.key === "Tab") e.preventDefault();
     };
-    window.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
 
     return () => {
       scrim.removeEventListener("click", close);
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
     };
-  }, [enlargeTransitionMs, unlockScroll]);
+  }, [enlargeTransitionMs, unlockScroll, overlayId]);
 
   useEffect(() => {
     return () => {
+      popOverlay(overlayId);
       document.body.classList.remove("dg-scroll-lock");
     };
-  }, []);
+  }, [overlayId]);
 
   return (
     <>
@@ -807,6 +923,8 @@ export default function DomeGallery({
                     tabIndex={0}
                     aria-label={it.alt || "Open image"}
                     onClick={onTileClick}
+                    onKeyDown={onTileKeyDown}
+                    onFocus={onTileFocus}
                     onPointerUp={onTilePointerUp}
                     onTouchEnd={onTileTouchEnd}
                   >
