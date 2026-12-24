@@ -194,3 +194,8 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]] added: `@use-gesture`'s keyboard drag turned off in both `DomeGallery` copies. One
   arrow press had set the rotation to `NaN`, which froze the globe until it was reopened.
+
+## [2026-12-24] fix | Photo globe works from the keyboard
+
+- [[dome-gallery]]: Enter and Space open a photo, focus follows it, and Escape closes only the photo.
+  In the Scrapbook, Escape used to close the whole app.
