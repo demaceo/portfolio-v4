@@ -184,8 +184,8 @@ Append-only. Newest entries at the bottom.
   keyboard drag turned off (Shift+→ went back a project).
 - [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
 
-## [2026-12-24] fix | Coverflow no longer steps back after Shift+arrow or a held arrow
+## [2026-12-24] fix | Coverflow arrow keys and mouse swipes from the artwork
 
 - [[projects-coverflow]] added: `@use-gesture`'s keyboard drag turned off in `ProjectCoverflow`, the
-  same fix as [[project-detail-modal]]. Also records that mouse drags starting on card artwork do
-  not swipe (native image drag, not fixed).
+  same fix as [[project-detail-modal]] (Shift+arrow or a held arrow stepped back on release).
+- Same page: `pointer-events: none` on the artwork box, so a mouse swipe can start on a card's image.
