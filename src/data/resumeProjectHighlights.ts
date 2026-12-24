@@ -292,12 +292,10 @@ Pinpoint Backend (Express / TypeScript)
       "Node.js backend",
       "PostgreSQL (Railway)",
       "Gemini 2.5 Pro",
-      "Skia",
-      "Victory Native",
       "expo-sqlite",
       "expo-task-manager",
-      "expo-background-fetch",
-      "AES-256-GCM",
+      "expo-background-task",
+      "SQLCipher (AES-256)",
       "piexifjs",
       "fflate",
       "Vitest",
@@ -307,14 +305,14 @@ Pinpoint Backend (Express / TypeScript)
   |- On-device ZIP extractor (fflate)
   |- Signal extractors (Google Takeout + Meta)
   |- EXIF/media agent (piexifjs + expo-image-manipulator)
-  |- Checkpoint manager (resumable background tasks)
-  |- AES-256-GCM encrypted SQLite vault
+  |- Checkpoint manager (resumable analysis)
+  |- SQLCipher-encrypted SQLite vault (AES-256)
   '- Secure backend proxy -> Gemini 2.5 Pro
        |- Google OAuth token verification
-       |- Rate limiting (5/min per user, 100/15min global)
+       |- Rate limiting (per user and per IP)
        |- Dual API key failover
-       |- Exponential backoff + jitter (3 retries)
-       '- AbortController (2-minute timeout)
+       |- Backoff, circuit breaker and shared request queue
+       '- Figure check (invented numbers are removed)
 
 Backend -> PostgreSQL (Railway)
   |- 135 categories per user (10 pillars)
@@ -323,8 +321,8 @@ Backend -> PostgreSQL (Railway)
     keyFeatures: [
       "Analyzes Google Takeout and Meta exports across posts, activity, media, and behavior sources.",
       "Maps behavioral signals into 135 categories across 10 normalized pillars.",
-      "Supports 30-60 second quick analysis plus deeper on-device instant analysis.",
-      "Background processing survives app suspension via BGTaskScheduler and WorkManager.",
+      "Instant portrait from calendar, photo and contact counts, plus deeper analysis of imported exports.",
+      "Portrait figures open a sheet with their source, period and limits.",
       "GDPR/CCPA workflow support for export, deletion, and consent management.",
       "Includes compliance docs: PRIVACY_POLICY, SECURITY, TERMS_OF_SERVICE, DATA_DELETION.",
     ],

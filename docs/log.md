@@ -202,3 +202,10 @@ Append-only. Newest entries at the bottom.
   `onKeyDown` on `ModalFrame`/`ModalShell`; ignored while the card is closing; `@use-gesture`'s
   keyboard drag turned off (Shift+→ went back a project).
 - [[glass-overlays]]: `onKeyDown` documented, line refs refreshed.
+
+## [2026-12-24] grow | Payback Own case study
+
+- `/projects/payback` added from data alone; see [[case-studies]]. `links` may now be empty.
+- Payback's card and breakdown no longer claim 100% on-device extraction, interruption-safe background
+  processing, Skia, Victory Native, AES-256-GCM or fixed rate limits. The app sends imported text to
+  Gemini, and the rest is gone or changed.

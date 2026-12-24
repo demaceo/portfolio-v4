@@ -98,15 +98,16 @@ const projectData: Project[] = [
     name: "Payback Own",
     yearRange: "2025-2026",
     description:
-      "Privacy-first consumer intelligence platform that processes personal data on-device and generates secure behavioral analytics.",
-    // App Store page was 404 on 2026-12-24. Restore once it is public:
-    // link: "https://apps.apple.com/app/id6754859483", linkType: "appstore",
+      "Turns your calendar, photos and data exports into an AI-written portrait, with figures you can trace back to their source.",
+    // No link: store builds are being retired (pbv2 #397), and the App Store page
+    // (https://apps.apple.com/app/id6754859483) was 404 on 2026-12-24.
     deepDiveKey: "payback",
+    caseStudySlug: "payback",
     stackPreview: ["React Native", "Node.js", "PostgreSQL", "Gemini 2.5 Pro"],
     highlights: [
-      "100% on-device extraction from Google and Meta export archives.",
-      "Checkpointed background processing for interruption-safe long tasks.",
-      "135-category analytics model with GDPR/CCPA-ready compliance workflows.",
+      "Tap a figure in the portrait to see its source and its limits.",
+      "Calendar, photos and contacts are read on the phone; only counts reach the AI.",
+      "Google and Meta exports are scored across 135 categories, with reasons.",
     ],
     icon: "/icons/projects/payback.png",
     iconWidth: 1024,
