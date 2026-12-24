@@ -5,6 +5,7 @@ import { Project } from "@/lib/types";
 import ProjectMedia from "../shared/ProjectMedia";
 import { cornerColorFor, DOC_CORNER_COLOR } from "../shared/cornerColor";
 import styles from "./ProjectListView.module.css";
+import WebBadge, { webBuildUrl } from "../shared/WebBadge";
 
 interface ProjectListViewProps {
   projects: Project[];
@@ -47,6 +48,7 @@ const ProjectListView: React.FC<ProjectListViewProps> = ({ projects, onOpen }) =
               <span className={styles.meta}>
                 <span className={styles.nameRow}>
                   <span className={styles.name}>{project.name}</span>
+                  {webBuildUrl(project) && <WebBadge variant="inline" />}
                   {project.yearRange && <span className={styles.year}>{project.yearRange}</span>}
                 </span>
                 <span className={styles.description}>{project.description}</span>

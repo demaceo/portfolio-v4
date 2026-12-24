@@ -469,6 +469,10 @@
   color: var(--gl-text);
 }
 
+.ctaShort {
+  display: none;
+}
+
 .secondaryBtn:hover {
   transform: translateY(-1px);
 }
@@ -604,15 +608,34 @@
     text-overflow: ellipsis;
   }
 
-  /* A third action would squeeze the two labelled pills until both truncate,
-     so the web link drops to its globe here. Its aria-label still names it. */
-  .webBtn {
-    flex: 0 0 50px;
-    padding: 0;
+  /* With a web build the two links are equals, so they split the row evenly
+     and a case-study button wraps onto its own row beneath them. */
+  .actions:has(.webBtn) {
+    flex-wrap: wrap;
+  }
+
+  .webBtn,
+  .webBtn ~ .primaryBtn {
+    flex: 1 1 0;
+  }
+
+  .actions:has(.webBtn) .secondaryBtn {
+    flex: 1 0 100%;
+    order: 1;
   }
 
   .webBtn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* "View on App Store" does not fit half a phone's width. */
+  .actions:has(.webBtn) .ctaFull {
     display: none;
+  }
+
+  .actions:has(.webBtn) .ctaShort {
+    display: inline;
   }
 }
 

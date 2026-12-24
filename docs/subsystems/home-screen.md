@@ -16,7 +16,7 @@ sources:
   - code: src/data/projects.ts
   - code: src/lib/constants/projectIcons.ts
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
-verified_at: 20e08cd
+verified_at: 0ea9a01
 ---
 
 # Home screen

@@ -43,8 +43,10 @@ export interface Project {
      *  "appstore" links to an App Store listing, "website" to a live site,
      *  "watch" to a video. Omitted falls back to "Open Project". */
     linkType?: "appstore" | "website" | "watch";
-    /** A web build of the project, shown as a secondary "Try on web" action
-     *  beside the primary one. Set only for a build that is actually live. */
+    /** A live web build of the project. Marks its card with a "Web" badge and
+     *  adds a "Try on web" button beside the primary link in its popup; when it
+     *  equals `link`, that one button reads "Try on web" instead. Set only for a
+     *  build that is actually live. */
     webLink?: string;
 }
 

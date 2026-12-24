@@ -17,6 +17,7 @@ import { faAppStoreIos } from "@fortawesome/free-brands-svg-icons";
 import { Project } from "@/lib/types";
 import { ModalFrame } from "@/components/features/modal";
 import ProjectMedia, { getProjectMediaKind } from "../shared/ProjectMedia";
+import { webBuildUrl } from "../shared/WebBadge";
 import styles from "./ProjectDetailModal.module.css";
 
 // Minimum horizontal drag (px) to advance to the next/previous project.
@@ -24,13 +25,29 @@ const SWIPE_DISTANCE = 40;
 
 // Primary action copy/icon + status chip per project.linkType. Falls back to
 // the generic "Open project" for projects with no explicit linkType.
+// ctaShort is what a phone shows beside "Try on web", where the two share a row.
 const LINK_TYPE_META = {
-  appstore: { cta: "View on App Store", icon: faAppStoreIos, status: "Live on the App Store" },
-  website: { cta: "Visit website", icon: faArrowUpRightFromSquare, status: "Live website" },
-  watch: { cta: "Watch now", icon: faPlay, status: "Watch online" },
+  appstore: {
+    cta: "View on App Store",
+    ctaShort: "App Store",
+    icon: faAppStoreIos,
+    status: "Live on the App Store",
+  },
+  website: {
+    cta: "Visit website",
+    ctaShort: "Website",
+    icon: faArrowUpRightFromSquare,
+    status: "Live website",
+  },
+  watch: { cta: "Watch now", ctaShort: "Watch", icon: faPlay, status: "Watch online" },
 } as const;
 
-const DEFAULT_META = { cta: "Open project", icon: faArrowUpRightFromSquare, status: null };
+const DEFAULT_META = {
+  cta: "Open project",
+  ctaShort: "Open",
+  icon: faArrowUpRightFromSquare,
+  status: null,
+};
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -116,6 +133,10 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   };
 
   const meta = project.linkType ? LINK_TYPE_META[project.linkType] : DEFAULT_META;
+  const webUrl = webBuildUrl(project);
+  // A project whose only link is its web build gets one "Try on web" button,
+  // not two buttons to the same place.
+  const webIsPrimary = !!webUrl && webUrl === project.link;
   const mediaKind = getProjectMediaKind(project);
   const index = projects.findIndex((p) => p.id === project.id);
   const hasSiblings = projects.length > 1 && index !== -1;
@@ -297,12 +318,12 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 Read case study
               </button>
             )}
-            {project.webLink && (
+            {webUrl && !webIsPrimary && (
               <a
-                href={project.webLink}
+                href={webUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${styles.secondaryBtn} ${styles.webBtn}`}
+                className={`${styles.primaryBtn} ${styles.webBtn}`}
                 aria-label={`Try ${project.name} on the web (opens in a new tab)`}
                 onClick={(e) => {
                   if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
@@ -317,12 +338,22 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primaryBtn}
+              aria-label={
+                webIsPrimary ? `Try ${project.name} on the web (opens in a new tab)` : undefined
+              }
               onClick={(e) => {
                 if (performance.now() - lastDragEndAt.current < 80) e.preventDefault();
               }}
             >
-              <FontAwesomeIcon icon={meta.icon} aria-hidden="true" />
-              <span>{meta.cta}</span>
+              <FontAwesomeIcon icon={webIsPrimary ? faGlobe : meta.icon} aria-hidden="true" />
+              {webIsPrimary ? (
+                <span>Try on web</span>
+              ) : (
+                <>
+                  <span className={styles.ctaFull}>{meta.cta}</span>
+                  <span className={styles.ctaShort}>{meta.ctaShort}</span>
+                </>
+              )}
             </a>
           </div>
         </div>

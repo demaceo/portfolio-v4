@@ -176,3 +176,10 @@ Append-only. Newest entries at the bottom.
 - `src/data/projects.ts`: Zoori (real icon, GitHub link) and codepenz (placeholder "C") added;
   Squabble renamed from "Squabble Up" and given its icon; `versus` keeps a placeholder and gets the
   user's description. New `Project.iconFullBleed` flag. See [[home-screen]].
+
+## [2026-12-24] change | Web builds marked on every project card
+
+- `shared/WebBadge.tsx`: a "Web" badge on every project with a `webLink`, in the carousel,
+  coverflow and phone list. In the modal, "Try on web" and the primary link are now equals, with
+  a short primary label on phones. Yap (`yap.demaceo.com`) and codepenz get `webLink`. See
+  [[project-detail-modal]].
