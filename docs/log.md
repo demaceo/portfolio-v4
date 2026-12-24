@@ -216,3 +216,9 @@ Append-only. Newest entries at the bottom.
   `DemaceoResume.tsx` now match the app. Removed: data never leaving the phone, background work that
   survives suspension, SHA-256 anonymized tracking, batches of 50, fixed rate limits, Skia and Victory Native.
 - The PDF still has the old Payback summary and needs the owner's re-export; see [[glass-overlays]].
+
+## [2026-12-24] fix | Coverflow arrow keys and mouse swipes from the artwork
+
+- [[projects-coverflow]] added: `@use-gesture`'s keyboard drag turned off in `ProjectCoverflow`, the
+  same fix as [[project-detail-modal]] (Shift+arrow or a held arrow stepped back on release).
+- Same page: `pointer-events: none` on the artwork box, so a mouse swipe can start on a card's image.
