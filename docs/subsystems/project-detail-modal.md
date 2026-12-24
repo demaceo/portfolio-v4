@@ -9,7 +9,7 @@ sources:
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
   - code: src/data/projects.ts
-verified_at: 04f59f2
+verified_at: 73c61d8
 ---
 
 # Project detail modal
@@ -42,7 +42,7 @@ both links.
 
 `link` is optional. Omit it, and `linkType` with it, when there is nothing public to open: the modal
 drops the button and status chip, "Read case study" takes the primary style, and with no actions at
-all the row is not rendered. `SeoLayer` and the Toolbelt's "Shipped in" chips show the name as plain
+all the row is not rendered (on phones, where the nav is hidden, the whole bar goes). `SeoLayer` and the Toolbelt's "Shipped in" chips show the name as plain
 text.
 
 > ⚠️ An App Store id or a private repo returns 404 to visitors even though it opens for the owner.

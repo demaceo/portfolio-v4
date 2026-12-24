@@ -2,7 +2,7 @@
 title: Home screen (project icon grid, Featured links, app dock)
 type: subsystem
 created: 2026-11-26
-updated: 2026-12-01
+updated: 2026-12-24
 sources:
   - code: src/components/layout/LandingPage/components/Desktop.tsx
   - code: src/components/layout/LandingPage/components/HomeScreen.tsx
@@ -16,7 +16,7 @@ sources:
   - code: src/data/projects.ts
   - code: src/lib/constants/projectIcons.ts
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
-verified_at: 20e08cd
+verified_at: 73c61d8
 ---
 
 # Home screen
@@ -59,7 +59,7 @@ have lettered glyph placeholders (`"fas fa-v icon"` / `"fas fa-c icon"`, mapped 
 > ⚠️ One media query, `(max-width: 768px), (pointer: coarse)`, decides four things together: the
 > MenuBar hides (`src/components/layout/LandingPage/LandingPage.menu.css:389`), the AppSwitcher dock shows (`src/components/layout/LandingPage/components/AppSwitcher.css:31`),
 > the retro taskbar hides (`src/components/layout/LandingPage/LandingPage.css:449`, it would sit under the dock) and the grid switches
-> to its centered touch layout with bottom padding for the dock (`src/components/layout/LandingPage/components/HomeScreen.css:208`). Change one
+> to its centered touch layout with bottom padding for the dock (`src/components/layout/LandingPage/components/HomeScreen.css:216`). Change one
 > and the others must follow, or a screen size ends up with two launchers or none.
 
 > ⚠️ On phones (≤480px) `.desktop` stays visible because it holds the grid; only `.desktop-rain` is
