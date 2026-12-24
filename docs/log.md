@@ -188,3 +188,5 @@ Append-only. Newest entries at the bottom.
 
 - `ProjectCoverflow.tsx`: `@use-gesture`'s keyboard drag turned off, as in the project card.
   Trap extended in [[project-detail-modal]].
+- `ProjectCoverflow.module.css`: `.preview` ignores the pointer, so a mouse swipe can start on a card's
+  image. Trap added in [[project-detail-modal]].
