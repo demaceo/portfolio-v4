@@ -9,6 +9,7 @@ import { Project } from "@/lib/types";
 import ProjectMedia from "../shared/ProjectMedia";
 import { cornerColorFor, DOC_CORNER_COLOR } from "../shared/cornerColor";
 import styles from "./ProjectCoverflow.module.css";
+import WebBadge, { WEB_BADGE_LABEL, webBuildUrl } from "../shared/WebBadge";
 
 // Minimum horizontal drag (px) to advance the carousel on release.
 const SWIPE_DISTANCE = 40;
@@ -325,11 +326,12 @@ const CoverflowSlide = React.forwardRef<HTMLButtonElement, CoverflowSlideProps>(
         aria-current={isActive || undefined}
         aria-hidden={!isVisible || undefined}
         aria-label={`${project.name}${project.yearRange ? `, ${project.yearRange}` : ""}${
-          isActive ? "" : ", select to view"
-        }`}
+          webBuildUrl(project) ? WEB_BADGE_LABEL : ""
+        }${isActive ? "" : ", select to view"}`}
         tabIndex={isActive ? 0 : -1}
       >
         <div className={styles.cardInner}>
+          {webBuildUrl(project) && <WebBadge decorative />}
           <motion.div
             layoutId={`project-media-${project.id}`}
             className={styles.preview}

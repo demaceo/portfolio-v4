@@ -8,6 +8,7 @@ import { resolveProjectMedia } from "../shared/resolveProjectMedia";
 import { cornerColorFor, DOC_CORNER_COLOR } from "../shared/cornerColor";
 import { optimizedImageSrc } from "@/lib/utils/optimizedImageSrc";
 import styles from "./ProjectSpinningCarousel.module.css";
+import WebBadge, { WEB_BADGE_LABEL, webBuildUrl } from "../shared/WebBadge";
 
 /** Card faces are 11.5rem x 17.5rem scaled by 1.56 (~287x437 CSS px), and the
  *  ring's perspective magnifies the front-most card a little; 750 is the
@@ -72,7 +73,9 @@ const ProjectSpinningCarousel: React.FC<ProjectSpinningCarouselProps> = ({ proje
                     type="button"
                     className={styles.face}
                     onClick={() => onOpen(project.id)}
-                    aria-label={`${project.name}${project.yearRange ? `, ${project.yearRange}` : ""}, view project`}
+                    aria-label={`${project.name}${project.yearRange ? `, ${project.yearRange}` : ""}${
+                      webBuildUrl(project) ? WEB_BADGE_LABEL : ""
+                    }, view project`}
                   >
                     {!src && (
                       <FontAwesomeIcon
@@ -81,6 +84,7 @@ const ProjectSpinningCarousel: React.FC<ProjectSpinningCarouselProps> = ({ proje
                         aria-hidden="true"
                       />
                     )}
+                    {webBuildUrl(project) && <WebBadge decorative />}
                     <span className={styles.caption}>
                       {project.yearRange && (
                         <span className={styles.captionYear}>{project.yearRange}</span>

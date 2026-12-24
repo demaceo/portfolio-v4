@@ -1,0 +1,39 @@
+/* A label, not a control: no hover state, and it never takes pointer events
+   from the card underneath it. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.22em 0.55em 0.22em 0.45em;
+  border-radius: 999px;
+  /* Solid, not frosted: the coverflow cards share one 3D scene, where a
+     translucent or blurred fill lets neighbouring cards show through. */
+  background: var(--gl-surface-solid, var(--gl-chip));
+  color: var(--gl-text);
+  border: 1px solid var(--gl-edge);
+  font: 600 0.68rem/1 var(--gl-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.icon {
+  color: var(--gl-accent);
+  font-size: 0.95em;
+}
+
+.overlay {
+  position: absolute;
+  /* Top left: clear of the bevelled bottom-right corner both card styles
+     cut, and first in reading order, above the left-aligned caption. */
+  top: 0.55rem;
+  left: 0.55rem;
+  z-index: 3;
+  box-shadow: var(--gl-shadow);
+}
+
+.inline {
+  flex-shrink: 0;
+  font-size: 0.6rem;
+}

@@ -2,14 +2,18 @@
 title: Project detail modal
 type: subsystem
 created: 2026-11-12
-updated: 2026-11-21
+updated: 2026-12-24
 sources:
   - code: src/components/features/portfolio/ProjectDetailModal/ProjectDetailModal.tsx
   - code: src/components/features/portfolio/ProjectDetailModal/ProjectDetailModal.module.css
   - code: src/components/features/portfolio/shared/ProjectMedia.tsx
   - code: src/components/features/portfolio/ProjectsAppView/ProjectsAppView.tsx
+  - code: src/components/features/portfolio/shared/WebBadge.tsx
+  - code: src/components/features/portfolio/ProjectsAppView/ProjectSpinningCarousel.tsx
+  - code: src/components/features/portfolio/ProjectsAppView/ProjectCoverflow.tsx
+  - code: src/components/features/portfolio/ProjectsAppView/ProjectListView.tsx
   - code: src/data/projects.ts
-verified_at: 71adc49
+verified_at: f51c7c4
 ---
 
 # Project detail modal
@@ -36,11 +40,23 @@ action bar.
 
 The action bar holds up to three actions: "Read case study" (when `deepDiveKey` is set), "Try on
 web" (when `webLink` is set; a live web build, e.g. `pinpoint.demaceo.com`) and the primary link,
-whose label and icon come from `linkType`. [[seo-indexing]]'s `SeoLayer` mirrors `webLink`.
+whose label and icon come from `linkType`. "Try on web" and the primary link are equals: the same
+filled style, side by side. When `webLink` equals `link` (a project whose only link is its web
+build, like codepenz), there is one button and it reads "Try on web". [[seo-indexing]]'s
+`SeoLayer` mirrors `webLink`.
 
-> ⚠️ On phones three labelled pills truncate each other, so `.webBtn` drops to a 50px globe button
-> (its `aria-label` names the project). Keep any further action icon-only on phones, or move the
-> bar to two rows.
+`webLink` also marks the project's card in all three Projects views with a "Web" badge
+(`shared/WebBadge.tsx`): pinned top left on the carousel and coverflow cards, inline beside the
+year in the phone list. `WebBadge`'s `webBuildUrl` is the one place that decides whether a project
+has a web build. The card's `aria-label` gets ", playable on the web" (`WEB_BADGE_LABEL`).
+
+> ⚠️ The badge is a label, never a link. The card is a `<button>` that opens this modal; a link
+> inside it would nest one interactive element in another. The modal's "Try on web" is the link.
+
+> ⚠️ On phones the two links split one row and "Read case study" wraps to a full-width row
+> beneath. "View on App Store" does not fit half a phone's width, so each `linkType` also has a
+> `ctaShort` ("App Store") that shows there, and only when "Try on web" is beside it. A new
+> `linkType` needs one.
 
 > ⚠️ `.art` shares a `layoutId` with the coverflow card and `.artInner` runs an entrance scale, so
 > framer-motion writes inline `transform`s on both. Position `.art` with offsets only, and put any

@@ -10,6 +10,7 @@ const projectData: Project[] = [
       "Real-time translation app combining Gemini Live speech translation, multilingual TTS, and location-based social conversation zones.",
     link: "https://apps.apple.com/app/id6759472914",
     linkType: "appstore",
+    webLink: "https://yap.demaceo.com",
     deepDiveKey: "yap-united",
     stackPreview: [
       "React Native",
@@ -194,6 +195,7 @@ const projectData: Project[] = [
       "A collection of some of my favorite CodePens that I have refactored for specific usability.",
     link: "https://codepenz.demaceo.com",
     linkType: "website",
+    webLink: "https://codepenz.demaceo.com",
     icon: "fas fa-c icon",
   },
   {
