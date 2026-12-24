@@ -137,6 +137,9 @@
   align-items: center;
   justify-content: center;
   background: var(--lg-tint-strong);
+  /* Lets a mouse swipe start on the artwork. Without it the browser starts its
+     own drag of the <img> and cancels the gesture. Clicks still land on .card. */
+  pointer-events: none;
 }
 
 /* max-width AND max-height (not a fixed width) so portrait icons can't

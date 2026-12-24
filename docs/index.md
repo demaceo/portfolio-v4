@@ -30,6 +30,7 @@ _No pages yet._
 - [[about-chapters]] -- About: Profile / Strengths / Featured plates, bottom tab bar, fit-to-screen rules
 - [[toolbelt]] -- Skillset → Toolbelt: tool data, ring-slot graph on wide screens, grouped list below 1300px
 - [[project-detail-modal]] -- Projects → one project: Services-style plate, browser frame for screenshots, fixed card height
+- [[projects-coverflow]] -- Projects → "More" tab: keyboard and swipe paths, why the gesture's own arrow keys are off
 - [[seo-indexing]] -- sitemap.xml, robots.txt, `SITE_URL` canonical host, per-route metadata and JSON-LD, what is deliberately not indexed
 
 ## decisions
