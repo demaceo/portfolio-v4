@@ -12,7 +12,7 @@ import {
   optimizedImageSrc,
   DOME_ENLARGED_WIDTH,
 } from "@/lib/utils/optimizedImageSrc";
-import "./DomeGallery.css";
+import styles from "./DomeGallery.module.css";
 
 type ImageItem = string | { src: string; alt?: string };
 
@@ -34,6 +34,10 @@ type DomeGalleryProps = {
   imageBorderRadius?: string;
   openedImageBorderRadius?: string;
   grayscale?: boolean;
+  /** Opened photo: show all of it on black, or crop it to fill the frame. */
+  openedImageFit?: "contain" | "cover";
+  /** Fade the top and bottom edges into the surrounding surface color. */
+  edgeFade?: boolean;
 };
 
 type ItemDef = {
@@ -95,6 +99,34 @@ const getDataNumber = (el: HTMLElement, name: string, fallback: number) => {
   const n = attr == null ? NaN : parseFloat(attr);
   return Number.isFinite(n) ? n : fallback;
 };
+
+// buildItems fills the sphere column by column, so these offsets move between
+// neighbouring tiles in the flat list.
+const TILES_PER_COLUMN = 5;
+const COLUMN_STEP: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
+// Each column is listed from the bottom up.
+const ROW_STEP: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
+
+/** The tile a navigation key leads to, or null if the key isn't one. */
+function getKeyTarget(key: string, index: number, total: number) {
+  if (key in COLUMN_STEP) {
+    // The columns form a ring.
+    return (index + COLUMN_STEP[key] * TILES_PER_COLUMN + total) % total;
+  }
+  if (key in ROW_STEP) {
+    const row = (index % TILES_PER_COLUMN) + ROW_STEP[key];
+    return row < 0 || row >= TILES_PER_COLUMN ? index : index + ROW_STEP[key];
+  }
+  if (key === "Home") return 0;
+  if (key === "End") return total - 1;
+  return null;
+}
+
+/** The middle tile of the column that faces the viewer at rest. */
+function getFrontTileIndex(items: ItemDef[]) {
+  const front = items.findIndex((it) => it.x >= -1);
+  return Math.max(front, 0) + Math.floor(TILES_PER_COLUMN / 2);
+}
 
 function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
   const xCols = Array.from({ length: seg }, (_, i) => -37 + i * 2);
@@ -180,7 +212,9 @@ export default function DomeGallery({
   openedImageHeight = "400px",
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
-  grayscale = true,
+  grayscale = false,
+  openedImageFit = "contain",
+  edgeFade = true,
 }: DomeGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
@@ -229,6 +263,7 @@ export default function DomeGallery({
   }, []);
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
+  const frontTileIndex = useMemo(() => getFrontTileIndex(items), [items]);
 
   const applyTransform = (xDeg: number, yDeg: number) => {
     const el = sphereRef.current;
@@ -285,7 +320,7 @@ export default function DomeGallery({
       applyTransform(rotationRef.current.x, rotationRef.current.y);
 
       const enlargedOverlay = viewerRef.current?.querySelector(
-        ".enlarge"
+        `.${styles["enlarge"]}`
       ) as HTMLElement;
       if (enlargedOverlay && frameRef.current && mainRef.current) {
         const frameR = frameRef.current.getBoundingClientRect();
@@ -535,7 +570,8 @@ export default function DomeGallery({
       parent.style.setProperty("--rot-x-delta", `${rotX}deg`);
 
       const refDiv = document.createElement("div");
-      refDiv.className = "item__image item__image--reference";
+      refDiv.className = styles["item__image"];
+      refDiv.setAttribute("data-item-reference", "true");
       refDiv.style.opacity = "0";
       refDiv.style.transform = `rotateX(${-parentRot.rotateX}deg) rotateY(${-parentRot.rotateY}deg)`;
       parent.appendChild(refDiv);
@@ -554,7 +590,7 @@ export default function DomeGallery({
       (el.style as any).zIndex = 0;
 
       const overlay = document.createElement("div");
-      overlay.className = "enlarge";
+      overlay.className = styles["enlarge"];
       overlay.style.position = "absolute";
       overlay.style.left = frameR.left - mainR.left + "px";
       overlay.style.top = frameR.top - mainR.top + "px";
@@ -650,6 +686,22 @@ export default function DomeGallery({
 
   const onTileKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const tiles = Array.from(
+        sphereRef.current?.querySelectorAll<HTMLElement>("[data-tile]") ?? []
+      );
+      const target = getKeyTarget(
+        e.key,
+        tiles.indexOf(e.currentTarget),
+        tiles.length
+      );
+      if (target !== null) {
+        e.preventDefault(); // arrows, Home and End would scroll the page
+        if (draggingRef.current || openingRef.current) return;
+        tiles[target].focus({ preventScroll: true });
+        return;
+      }
+
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault(); // Space would scroll the page
       if (e.repeat || draggingRef.current || openingRef.current) return;
@@ -662,11 +714,19 @@ export default function DomeGallery({
     [openItemFromElement, setRotationY, stopInertia]
   );
 
-  // Most tiles are on the far side of the globe, so bring a tabbed-to tile to
-  // the front. Mouse focus and focus returned after closing a photo stay put.
+  // Most tiles are on the far side of the globe, so bring a tile focused by
+  // keyboard to the front. Mouse focus and focus returned after closing a photo stay put.
   const onTileFocus = useCallback(
     (e: React.FocusEvent<HTMLDivElement>) => {
       const el = e.currentTarget;
+      // Keep one tab stop: the last focused tile. Set on the elements, because
+      // state would re-render every tile on each key press.
+      const previous = sphereRef.current?.querySelector<HTMLElement>(
+        '[data-tile][tabindex="0"]'
+      );
+      if (previous) previous.tabIndex = -1;
+      el.tabIndex = 0;
+
       if (restoringFocusRef.current || draggingRef.current) return;
       if (!el.matches(":focus-visible")) return;
       const parent = el.parentElement as HTMLElement;
@@ -730,12 +790,12 @@ export default function DomeGallery({
       if (!el) return;
       const parent = el.parentElement as HTMLElement;
       const overlay = viewerRef.current?.querySelector(
-        ".enlarge"
+        `.${styles["enlarge"]}`
       ) as HTMLElement | null;
       if (!overlay) return;
 
       const refDiv = parent.querySelector(
-        ".item__image--reference"
+        '[data-item-reference="true"]'
       ) as HTMLElement | null;
 
       const originalPos = originalTilePositionRef.current;
@@ -773,7 +833,7 @@ export default function DomeGallery({
       };
 
       const animatingOverlay = document.createElement("div");
-      animatingOverlay.className = "enlarge-closing";
+      animatingOverlay.className = styles["enlarge-closing"];
       animatingOverlay.style.cssText = `
         position: absolute;
         left: ${overlayRelativeToRoot.left}px;
@@ -883,7 +943,7 @@ export default function DomeGallery({
     <>
       <div
         ref={rootRef}
-        className="sphere-root"
+        className={styles["sphere-root"]}
         style={
           {
             ["--segments-x" as any]: segments,
@@ -892,16 +952,24 @@ export default function DomeGallery({
             ["--tile-radius" as any]: imageBorderRadius,
             ["--enlarge-radius" as any]: openedImageBorderRadius,
             ["--image-filter" as any]: grayscale ? "grayscale(1)" : "none",
+            ["--opened-image-fit" as any]: openedImageFit,
+            ["--opened-image-bg" as any]:
+              openedImageFit === "contain" ? "#000" : "transparent",
           } as React.CSSProperties
         }
       >
-        <main ref={mainRef} className="sphere-main">
-          <div className="stage">
-            <div ref={sphereRef} className="sphere">
+        <main ref={mainRef} className={styles["sphere-main"]}>
+          <div className={styles.stage}>
+            <div
+              ref={sphereRef}
+              className={styles.sphere}
+              role="group"
+              aria-label="Photos, use the arrow keys to move between them"
+            >
               {items.map((it, i) => (
                 <div
                   key={`${it.x},${it.y},${i}`}
-                  className="item"
+                  className={styles.item}
                   data-src={it.src}
                   data-offset-x={it.x}
                   data-offset-y={it.y}
@@ -917,9 +985,10 @@ export default function DomeGallery({
                   }
                 >
                   <div
-                    className="item__image"
+                    className={styles["item__image"]}
+                    data-tile
                     role="button"
-                    tabIndex={0}
+                    tabIndex={i === frontTileIndex ? 0 : -1}
                     aria-label={it.alt || "Open image"}
                     onClick={onTileClick}
                     onKeyDown={onTileKeyDown}
@@ -948,14 +1017,18 @@ export default function DomeGallery({
             </div>
           </div>
 
-          <div className="overlay" />
-          <div className="overlay overlay--blur" />
-          <div className="edge-fade edge-fade--top" />
-          <div className="edge-fade edge-fade--bottom" />
+          <div className={styles.overlay} />
+          <div className={`${styles.overlay} ${styles["overlay--blur"]}`} />
+          {edgeFade && (
+            <>
+              <div className={`${styles["edge-fade"]} ${styles["edge-fade--top"]}`} />
+              <div className={`${styles["edge-fade"]} ${styles["edge-fade--bottom"]}`} />
+            </>
+          )}
 
-          <div className="viewer" ref={viewerRef}>
-            <div ref={scrimRef} className="scrim" />
-            <div ref={frameRef} className="frame" />
+          <div className={styles.viewer} ref={viewerRef}>
+            <div ref={scrimRef} className={styles.scrim} />
+            <div ref={frameRef} className={styles.frame} />
           </div>
         </main>
       </div>
