@@ -266,3 +266,9 @@ Append-only. Newest entries at the bottom.
 
 - [[case-studies]]: retook the two passed-phone screens and the share image after the Spanish fix in
   `yap-united` (pull request 196), and replaced the line that pointed out the mistakes.
+
+## [2026-12-25] ingest | Feng Shui case study
+
+- [[case-studies]]: fourth study at `/projects/feng-shui`, with screens from a local web preview.
+- Corrected the project card and breakdown: 72 furniture items, not 69; no offline mode or Lottie
+  animations in the app; and no link, because the old one went to a general GitHub profile.

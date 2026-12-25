@@ -9,21 +9,22 @@ sources:
   - code: src/data/caseStudies/pinpoint.ts
   - code: src/data/caseStudies/payback.ts
   - code: src/data/caseStudies/yapUnited.ts
+  - code: src/data/caseStudies/fengShui.ts
   - code: src/components/features/caseStudy/CaseStudyAppView.tsx
   - code: src/components/features/caseStudy/Walkthrough.tsx
   - code: src/components/features/caseStudy/PhoneScreen.tsx
   - code: src/components/features/caseStudy/BeforeAfter.tsx
   - code: src/components/features/caseStudy/CaseStudy.module.css
   - code: src/app/(desktop)/projects/[slug]/page.tsx
-verified_at: c34570a
+verified_at: 5751fd2
 ---
 
 # Case studies
 
 A case study is a full-screen page inside the Projects app at `/projects/<slug>`. "Read case
 study" in [[project-detail-modal]] opens it when the project has a `caseStudySlug`; a project with
-only a `deepDiveKey` still opens the resume breakdown. Published: Pinpoint, Payback Own and
-The Yap App.
+only a `deepDiveKey` still opens the resume breakdown. Published: Pinpoint, Payback Own,
+The Yap App and Feng Shui.
 
 **Everything on the page is data.** `CaseStudyAppView` renders one `CaseStudy` object and knows
 nothing about any project. The order is fixed: opening, problem, walkthrough, three decisions (each
@@ -57,6 +58,10 @@ neighbours and the chosen theme are requested.
 
 > ⚠️ The Yap App's copy must not say chats stay on the phone. Signed-in users' messages are copied
 > to the cloud (`services/conversation-sync.ts` in `yap-united`, read 2026-12-25).
+
+> ⚠️ Feng Shui's suggested layouts screen is not shown: at `c37acb4` it crashes when it opens, and moved
+> pieces are drawn outside the room (`components/rearrangement/animated-floor-plan.tsx` in `fengshui`,
+> read 2026-12-25). Capture it, and drop the line about it in `outcome.next`, once that is fixed.
 
 > ⚠️ `links` may be empty: the page then leaves out both link rows. Payback Own has none, because its
 > store builds are being retired. Its role is design and engineering, not product, so its copy must not

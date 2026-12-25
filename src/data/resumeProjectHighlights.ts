@@ -126,7 +126,7 @@ export const resumeRoleBullets: ResumeRoleBulletGroup[] = [
       },
       {
         project: "Feng Shui",
-        text: "Built a 69-item furniture catalog across 11 categories and a complete wall, ceiling, and floor annotation system reflected directly in the 3D scene.",
+        text: "Built a 72-item furniture catalog across 11 categories and a complete wall, ceiling, and floor annotation system reflected directly in the 3D scene.",
       },
       {
         project: "Yap United",
@@ -385,7 +385,6 @@ Supabase Platform
       "Firebase (Auth + Firestore + Cloud Functions)",
       "React Native Reanimated v4",
       "simplify-js",
-      "Lottie",
     ],
     flowTitle: "Pipeline",
     flowDiagram: `Freehand Skia canvas draw
@@ -394,9 +393,9 @@ Supabase Platform
   -> Room naming + type + usage notes
   -> Wall annotations (doors, windows, outlets, vents, switches)
   -> Ceiling/floor annotations (lights, fans, vents)
-  -> Furniture placement (69 items, 11 categories)
+  -> Furniture placement (72 items, 11 categories)
   -> Wall decor (mirrors, art, shelves)
-  -> 3D furnished preview (Three.js element-coded boxes)
+  -> 3D furnished preview (Three.js furniture shapes, colored by element)
   -> Gemini 2.0 Flash analysis via Firebase Cloud Function
        -> Bagua zones, element balance, chi flow, command position, recommendations
   -> AI layout optimization (2-3 alternatives, animated previews, score comparison)
@@ -405,11 +404,11 @@ Supabase Platform
       "Smart corner detection and drag-to-refine handles.",
       "Complete wall annotation taxonomy with structural and fixture metadata.",
       "Ceiling and floor annotation support for lights, fans, and vents.",
-      "69 furniture items across 11 categories with search and filtering.",
+      "72 furniture items across 11 categories with search and filtering.",
       "Wall decor mounting mode for mirrors, art, and shelves.",
       "Animated furniture rearrangement previews before committing.",
-      "Firestore sync with offline support.",
-      "Lottie animations, dark mode, and a vintage Japanese visual aesthetic.",
+      "Rooms and results saved to Firestore.",
+      "Ink-style animations, dark mode, and a vintage Japanese visual aesthetic.",
     ],
   },
   {
