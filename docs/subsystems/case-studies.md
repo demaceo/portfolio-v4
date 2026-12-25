@@ -59,9 +59,9 @@ neighbours and the chosen theme are requested.
 > ⚠️ The Yap App's copy must not say chats stay on the phone. Signed-in users' messages are copied
 > to the cloud (`services/conversation-sync.ts` in `yap-united`, read 2026-12-25).
 
-> ⚠️ Feng Shui's suggested layouts screen is not shown: at `c37acb4` it crashes when it opens, and moved
-> pieces are drawn outside the room (`components/rearrangement/animated-floor-plan.tsx` in `fengshui`,
-> read 2026-12-25). Capture it, and drop the line about it in `outcome.next`, once that is fixed.
+> ⚠️ Feng Shui's suggested layouts screen was repaired in `020616e` (`fengshui` pull request 36), but as
+> of 2026-12-25 the fix is not released or checked on a phone. The study says so in `outcome`. Once it
+> is released, update both lines there and consider adding a capture of the screen.
 
 > ⚠️ `links` may be empty: the page then leaves out both link rows. Payback Own has none, because its
 > store builds are being retired. Its role is design and engineering, not product, so its copy must not

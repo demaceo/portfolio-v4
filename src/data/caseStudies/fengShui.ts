@@ -3,8 +3,8 @@ import type { CaseStudy } from "./types";
 const SRC = "/case-studies/feng-shui";
 
 // Every claim here was checked against demaceo/fengshui: its screens, its code, or the commit named in
-// the comment beside it. Keep it that way when editing. The suggested layouts screen is left out on
-// purpose: at c37acb4 it crashes when it opens (components/rearrangement/animated-floor-plan.tsx).
+// the comment beside it. Keep it that way when editing. The suggested layouts screen is not
+// shown: it was repaired in 020616e (pull request 36), but not yet checked on a phone or released.
 export const fengShui: CaseStudy = {
   slug: "feng-shui",
   project: "Feng Shui",
@@ -172,9 +172,11 @@ export const fengShui: CaseStudy = {
     title: "Where it stands",
     body: [
       "Feng Shui went to testers through TestFlight. It was never released on a store.",
+      // demaceo/fengshui pull request 36. Checked in a web preview only.
+      "The screen that previews suggested layouts used to crash when it opened. It is now repaired and works in a web preview.",
     ],
     next: [
-      "Repair the screen that previews suggested layouts, then check it on a phone.",
+      "Check the repaired layouts screen on a phone, then release the fix.",
       "Watch people draw their own rooms, and see which shapes the app misreads.",
     ],
   },
