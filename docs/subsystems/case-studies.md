@@ -2,26 +2,28 @@
 title: Case studies (/projects/<slug>)
 type: subsystem
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
   - code: src/data/caseStudies/types.ts
   - code: src/data/caseStudies/index.ts
   - code: src/data/caseStudies/pinpoint.ts
   - code: src/data/caseStudies/payback.ts
+  - code: src/data/caseStudies/yapUnited.ts
   - code: src/components/features/caseStudy/CaseStudyAppView.tsx
   - code: src/components/features/caseStudy/Walkthrough.tsx
   - code: src/components/features/caseStudy/PhoneScreen.tsx
   - code: src/components/features/caseStudy/BeforeAfter.tsx
   - code: src/components/features/caseStudy/CaseStudy.module.css
   - code: src/app/(desktop)/projects/[slug]/page.tsx
-verified_at: 69c76ff
+verified_at: 55ba27b
 ---
 
 # Case studies
 
 A case study is a full-screen page inside the Projects app at `/projects/<slug>`. "Read case
 study" in [[project-detail-modal]] opens it when the project has a `caseStudySlug`; a project with
-only a `deepDiveKey` still opens the resume breakdown. Published: Pinpoint and Payback Own.
+only a `deepDiveKey` still opens the resume breakdown. Published: Pinpoint, Payback Own and
+The Yap App.
 
 **Everything on the page is data.** `CaseStudyAppView` renders one `CaseStudy` object and knows
 nothing about any project. The order is fixed: opening, problem, walkthrough, three decisions (each
@@ -48,6 +50,9 @@ neighbours and the chosen theme are requested.
 
 > ⚠️ Open every link before publishing it. Pinpoint's App Store page (id 6759683874) returned 404 on
 > 2026-12-24, so its case study links only to the web app. Add the store link when the page loads.
+
+> ⚠️ The Yap App's copy must not say chats stay on the phone. Signed-in users' messages are copied
+> to the cloud (`services/conversation-sync.ts` in `yap-united`, read 2026-12-25).
 
 > ⚠️ `links` may be empty: the page then leaves out both link rows. Payback Own has none, because its
 > store builds are being retired. Its role is design and engineering, not product, so its copy must not

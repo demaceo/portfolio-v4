@@ -237,3 +237,8 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]]: tabbing to a photo turns the globe to face it. Before, tabbing started on the far
   side, out of sight.
+
+## [2026-12-25] ingest | The Yap App case study
+
+- [[case-studies]]: third study at `/projects/yap-united`, with screens from a local web preview.
+- Corrected the project card and breakdown: no location-based zones or message limit exist in the app.
