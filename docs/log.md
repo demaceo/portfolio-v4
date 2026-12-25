@@ -237,3 +237,13 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]]: tabbing to a photo turns the globe to face it. Before, tabbing started on the far
   side, out of sight.
+
+## [2026-12-25] refactor | One photo globe component
+
+- [[dome-gallery]]: the Scrapbook and `/woozyx3` copies are now one component in
+  `src/components/ui/DomeGallery/`. Their visual differences are props.
+
+## [2026-12-25] feature | One tab stop for the photo globe
+
+- [[dome-gallery]]: the globe is one tab stop, and arrow keys, Home and End move between photos.
+  Records a click bug found on `/woozyx3`, not yet fixed.

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import styles from "./woozyx3.module.css";
 import { CurvedLoop } from "@/components/woozyx3";
 import BackgroundBit from "@/components/woozyx3/BackgroundBit/Background";
-import DomeGallery from "@/components/woozyx3/DomeGallery/DomeGallery";
+import DomeGallery from "@/components/ui/DomeGallery/DomeGallery";
 
 export default function WoozyX3Page() {
   const [code, setCode] = useState("");
@@ -57,7 +57,7 @@ export default function WoozyX3Page() {
             <CurvedLoop marqueeText={message} />
           </div>
           <div className={styles.domeGalleryContainer}>
-            <DomeGallery />
+            <DomeGallery grayscale openedImageFit="cover" edgeFade={false} />
           </div>
         </div>
       )}
