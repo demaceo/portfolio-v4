@@ -15,7 +15,7 @@ sources:
   - code: src/components/features/caseStudy/BeforeAfter.tsx
   - code: src/components/features/caseStudy/CaseStudy.module.css
   - code: src/app/(desktop)/projects/[slug]/page.tsx
-verified_at: 55ba27b
+verified_at: c34570a
 ---
 
 # Case studies
@@ -43,6 +43,10 @@ neighbours and the chosen theme are requested.
    metadata, the sitemap entry and the text layer all follow from that.
 3. Set `caseStudySlug` on the project in `src/data/projects.ts`.
 4. Check it at 1440, 820 and 393 wide, and check that every marker sits on a blank part of its screen.
+
+> ⚠️ Dark and light screens are captured separately, so their clock times can differ. When retaking
+> one screen, give it the times shown on the other screens of the same theme: the opening shows two
+> side by side. The Yap dark and light sets are one to two minutes apart on some messages.
 
 > ⚠️ Never put a figure, quote or claim in a case study that the project cannot back up, and never a
 > placeholder. Leave the line out. The comments in `pinpoint.ts` name the pull request behind each
