@@ -40,7 +40,7 @@
 - Built a full freehand drawing → 3D rendering pipeline: Skia canvas → Douglas-Peucker polygon simplification (`simplify-js`) → corner-snap UI → Three.js scene with orbit/zoom controls
 - Integrated Gemini 2.0 Flash via Firebase Cloud Functions on the server side — returning structured analysis across Bagua zone mapping, element balance, chi flow, command position, and ranked recommendations
 - Engineered an AI layout optimization feature that generates 2–3 furniture rearrangement alternatives, animated on the floor plan, with predicted score comparisons before any change is committed
-- Built a 69-item furniture catalog across 11 categories and a full wall/ceiling/floor annotation system (doors, windows, outlets, vents, fixtures) — all reflected in the 3D scene
+- Built a 72-item furniture catalog across 11 categories and a full wall/ceiling/floor annotation system (doors, windows, outlets, vents, fixtures) — all reflected in the 3D scene
 
 **Yap United — Real-Time Translation App (React Native · Gemini Live API · ElevenLabs)**
 
@@ -173,7 +173,7 @@ Backend → PostgreSQL (Railway)
 
 ### Feng Shui — AI-Powered Room Analysis App
 
-**Stack:** React Native 0.81 · Expo SDK 54 · React 19 · TypeScript · Skia · Three.js · expo-three · expo-gl · Gemini 2.0 Flash · Firebase (Auth + Firestore + Cloud Functions) · React Native Reanimated v4 · simplify-js · Lottie
+**Stack:** React Native 0.81 · Expo SDK 54 · React 19 · TypeScript · Skia · Three.js · expo-three · expo-gl · Gemini 2.0 Flash · Firebase (Auth + Firestore + Cloud Functions) · React Native Reanimated v4 · simplify-js
 
 **Pipeline:**
 
@@ -184,9 +184,9 @@ Freehand Skia canvas draw
   → Room naming + type + usage notes
   → Wall annotations (doors, windows, outlets, vents, switches)
   → Ceiling/floor annotations (lights, fans, vents)
-  → Furniture placement (69 items · 11 categories)
+  → Furniture placement (72 items · 11 categories)
   → Wall decor (mirrors, art, shelves)
-  → 3D furnished preview (Three.js element-coded boxes)
+  → 3D furnished preview (Three.js furniture shapes, colored by element)
   → Gemini 2.0 Flash analysis (via Firebase Cloud Function)
       └── Bagua zones · element balance · chi flow · command position · recommendations
   → AI layout optimization (2–3 alternatives, animated previews, score comparison)
@@ -198,11 +198,11 @@ Freehand Skia canvas draw
 - Smart corner detection and drag-to-refine handles
 - Full wall annotation taxonomy: doors (with subtype), windows (compass direction + treatment), outlets, vents, light switches
 - Ceil/floor annotations: ceiling lights/fans/vents, floor vents
-- 69 furniture items across 11 categories with search + filter
+- 72 furniture items across 11 categories with search + filter
 - Wall decor mounting mode
 - Animated furniture rearrangement previews before committing
-- Firestore sync with offline support
-- Lottie animations · dark mode · vintage Japanese aesthetic
+- Rooms and results saved to Firestore
+- Ink-style animations · dark mode · vintage Japanese aesthetic
 
 ---
 

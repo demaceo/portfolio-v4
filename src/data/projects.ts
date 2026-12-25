@@ -143,8 +143,9 @@ const projectData: Project[] = [
     yearRange: "2025-2026",
     description:
       "Spatial AI room analysis app that transforms freehand floor plans into 3D scenes and optimized furniture layouts.",
-    link: "https://github.com/demaceo",
+    // No link: it was only offered to TestFlight testers, and the repo is private.
     deepDiveKey: "feng-shui",
+    caseStudySlug: "feng-shui",
     stackPreview: ["React Native", "Skia", "Three.js", "Firebase"],
     highlights: [
       "Freehand-to-3D pipeline with geometric simplification and corner snapping.",
