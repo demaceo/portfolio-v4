@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AppView } from "@/components/features/shell";
-import DomeGallery from "../DomeGallery/DomeGallery";
+import DomeGallery from "@/components/ui/DomeGallery/DomeGallery";
 import styles from "./ScrapbookAppView.module.css";
 
 interface ScrapbookAppViewProps {

@@ -12,7 +12,7 @@ import {
   optimizedImageSrc,
   DOME_ENLARGED_WIDTH,
 } from "@/lib/utils/optimizedImageSrc";
-import "./DomeGallery.css";
+import styles from "./DomeGallery.module.css";
 
 type ImageItem = string | { src: string; alt?: string };
 
@@ -34,6 +34,10 @@ type DomeGalleryProps = {
   imageBorderRadius?: string;
   openedImageBorderRadius?: string;
   grayscale?: boolean;
+  /** Opened photo: show all of it on black, or crop it to fill the frame. */
+  openedImageFit?: "contain" | "cover";
+  /** Fade the top and bottom edges into the surrounding surface color. */
+  edgeFade?: boolean;
 };
 
 type ItemDef = {
@@ -180,7 +184,9 @@ export default function DomeGallery({
   openedImageHeight = "400px",
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
-  grayscale = true,
+  grayscale = false,
+  openedImageFit = "contain",
+  edgeFade = true,
 }: DomeGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
@@ -285,7 +291,7 @@ export default function DomeGallery({
       applyTransform(rotationRef.current.x, rotationRef.current.y);
 
       const enlargedOverlay = viewerRef.current?.querySelector(
-        ".enlarge"
+        `.${styles["enlarge"]}`
       ) as HTMLElement;
       if (enlargedOverlay && frameRef.current && mainRef.current) {
         const frameR = frameRef.current.getBoundingClientRect();
@@ -535,7 +541,8 @@ export default function DomeGallery({
       parent.style.setProperty("--rot-x-delta", `${rotX}deg`);
 
       const refDiv = document.createElement("div");
-      refDiv.className = "item__image item__image--reference";
+      refDiv.className = styles["item__image"];
+      refDiv.setAttribute("data-item-reference", "true");
       refDiv.style.opacity = "0";
       refDiv.style.transform = `rotateX(${-parentRot.rotateX}deg) rotateY(${-parentRot.rotateY}deg)`;
       parent.appendChild(refDiv);
@@ -554,7 +561,7 @@ export default function DomeGallery({
       (el.style as any).zIndex = 0;
 
       const overlay = document.createElement("div");
-      overlay.className = "enlarge";
+      overlay.className = styles["enlarge"];
       overlay.style.position = "absolute";
       overlay.style.left = frameR.left - mainR.left + "px";
       overlay.style.top = frameR.top - mainR.top + "px";
@@ -730,12 +737,12 @@ export default function DomeGallery({
       if (!el) return;
       const parent = el.parentElement as HTMLElement;
       const overlay = viewerRef.current?.querySelector(
-        ".enlarge"
+        `.${styles["enlarge"]}`
       ) as HTMLElement | null;
       if (!overlay) return;
 
       const refDiv = parent.querySelector(
-        ".item__image--reference"
+        '[data-item-reference="true"]'
       ) as HTMLElement | null;
 
       const originalPos = originalTilePositionRef.current;
@@ -773,7 +780,7 @@ export default function DomeGallery({
       };
 
       const animatingOverlay = document.createElement("div");
-      animatingOverlay.className = "enlarge-closing";
+      animatingOverlay.className = styles["enlarge-closing"];
       animatingOverlay.style.cssText = `
         position: absolute;
         left: ${overlayRelativeToRoot.left}px;
@@ -883,7 +890,7 @@ export default function DomeGallery({
     <>
       <div
         ref={rootRef}
-        className="sphere-root"
+        className={styles["sphere-root"]}
         style={
           {
             ["--segments-x" as any]: segments,
@@ -892,16 +899,19 @@ export default function DomeGallery({
             ["--tile-radius" as any]: imageBorderRadius,
             ["--enlarge-radius" as any]: openedImageBorderRadius,
             ["--image-filter" as any]: grayscale ? "grayscale(1)" : "none",
+            ["--opened-image-fit" as any]: openedImageFit,
+            ["--opened-image-bg" as any]:
+              openedImageFit === "contain" ? "#000" : "transparent",
           } as React.CSSProperties
         }
       >
-        <main ref={mainRef} className="sphere-main">
-          <div className="stage">
-            <div ref={sphereRef} className="sphere">
+        <main ref={mainRef} className={styles["sphere-main"]}>
+          <div className={styles.stage}>
+            <div ref={sphereRef} className={styles.sphere}>
               {items.map((it, i) => (
                 <div
                   key={`${it.x},${it.y},${i}`}
-                  className="item"
+                  className={styles.item}
                   data-src={it.src}
                   data-offset-x={it.x}
                   data-offset-y={it.y}
@@ -917,7 +927,7 @@ export default function DomeGallery({
                   }
                 >
                   <div
-                    className="item__image"
+                    className={styles["item__image"]}
                     role="button"
                     tabIndex={0}
                     aria-label={it.alt || "Open image"}
@@ -948,14 +958,18 @@ export default function DomeGallery({
             </div>
           </div>
 
-          <div className="overlay" />
-          <div className="overlay overlay--blur" />
-          <div className="edge-fade edge-fade--top" />
-          <div className="edge-fade edge-fade--bottom" />
+          <div className={styles.overlay} />
+          <div className={`${styles.overlay} ${styles["overlay--blur"]}`} />
+          {edgeFade && (
+            <>
+              <div className={`${styles["edge-fade"]} ${styles["edge-fade--top"]}`} />
+              <div className={`${styles["edge-fade"]} ${styles["edge-fade--bottom"]}`} />
+            </>
+          )}
 
-          <div className="viewer" ref={viewerRef}>
-            <div ref={scrimRef} className="scrim" />
-            <div ref={frameRef} className="frame" />
+          <div className={styles.viewer} ref={viewerRef}>
+            <div ref={scrimRef} className={styles.scrim} />
+            <div ref={frameRef} className={styles.frame} />
           </div>
         </main>
       </div>
