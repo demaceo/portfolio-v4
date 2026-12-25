@@ -417,12 +417,13 @@ Supabase Platform
     name: "The Yap App",
     subtitle: "Real-Time Translation App",
     stack: [
-      "React Native 0.81",
-      "Expo SDK 54",
+      "React Native 0.83",
+      "Expo SDK 55",
       "React 19",
       "TypeScript 5.9 (strict)",
-      "Expo Router 6",
-      "Gemini 2.5 Flash (STT + translation)",
+      "Expo Router",
+      "Deepgram and Gemini (speech-to-text)",
+      "Groq (translation)",
       "Gemini Live API",
       "ElevenLabs (TTS)",
       "Firebase (Auth + Firestore)",
@@ -431,9 +432,10 @@ Supabase Platform
     ],
     flowTitle: "Pipeline",
     flowDiagram: `Speaker A records/types
-  -> Gemini 2.5 Flash: language detection + transcription + translation
-  -> ElevenLabs: TTS in target language (assigned voice)
-  -> Display to Speaker B with original + translation
+  -> Deepgram or Gemini: speech-to-text
+  -> Groq: translation
+  -> ElevenLabs: speech in the target language
+  -> Speaker B sees the translation, with the original one tap away
 
 Live Mode
   -> Gemini Live API real-time session
@@ -442,10 +444,10 @@ Live Mode
     keyFeatures: [
       "Turn-based conversation mode with an explicit turn indicator affordance.",
       "Hands-free Live Mode for real-time translation via Gemini Live API.",
-      "Per-user ElevenLabs voice assignment for community members.",
-      "Community zones at five geographic levels from neighborhood to state.",
+      "Per-conversation partner voices and custom voice profiles.",
+      "Camera sign scanner with scan history.",
       "Non-Latin script preview, edit, retry workflow before sending.",
-      "Social moderation controls: block, report, mute, and message limits.",
+      "Contacts with block and mute, and reporting for translation errors.",
       "Multi-auth support: email, Google Sign-In, Apple Sign-In.",
       "Settings-driven localization where target language drives UI copy.",
     ],
@@ -465,6 +467,7 @@ Live Mode
       "Turkish",
       "Dutch",
       "Polish",
+      "Hawaiian",
     ],
   },
 ];

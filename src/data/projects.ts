@@ -7,10 +7,11 @@ const projectData: Project[] = [
     name: "The Yap App",
     yearRange: "2025-2026",
     description:
-      "Real-time translation app combining Gemini Live speech translation, multilingual TTS, and location-based social conversation zones.",
+      "Conversation translator for two people who share one phone, with voice and text chat, a hands-free live mode and a sign scanner.",
     // App Store page was 404 on 2026-12-24. Restore once it is public:
     // link: "https://apps.apple.com/app/id6759472914", linkType: "appstore",
     deepDiveKey: "yap-united",
+    caseStudySlug: "yap-united",
     stackPreview: [
       "React Native",
       "Gemini Live API",
@@ -20,7 +21,7 @@ const projectData: Project[] = [
     highlights: [
       "Hands-free live mode with reconnect and backoff resilience.",
       "Bidirectional STT translation and multilingual TTS for 15 languages.",
-      "Geo-zoned chat with moderation controls and per-user voice profiles.",
+      "An interface that changes language with whoever is holding the phone.",
     ],
     icon: "/icons/projects/yap.png",
     iconWidth: 1024,
