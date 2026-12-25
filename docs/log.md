@@ -252,6 +252,11 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]]: a tile's wrapper no longer takes clicks meant for the photo.
 
+## [2026-12-25] fix | Location data removed from scrapbook photos
+
+- 15 photos in `public/scrapbook/` had GPS coordinates in their metadata. Removed without re-encoding.
+- [[dome-gallery]]: how to strip location data before adding a photo.
+
 ## [2026-12-25] ingest | The Yap App case study
 
 - [[case-studies]]: third study at `/projects/yap-united`, with screens from a local web preview.
