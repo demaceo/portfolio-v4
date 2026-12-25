@@ -251,3 +251,8 @@ Append-only. Newest entries at the bottom.
 ## [2026-12-25] fix | Photo clicks that did nothing on /woozyx3
 
 - [[dome-gallery]]: a tile's wrapper no longer takes clicks meant for the photo.
+
+## [2026-12-25] fix | Location data removed from scrapbook photos
+
+- 15 photos in `public/scrapbook/` had GPS coordinates in their metadata. Removed without re-encoding.
+- [[dome-gallery]]: how to strip location data before adding a photo.

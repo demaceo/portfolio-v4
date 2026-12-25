@@ -33,6 +33,9 @@ the default:
 Both pages import the file directly. It is left out of `src/components/ui/index.ts` so that pages
 using that barrel don't risk loading the gallery.
 
+> ⚠️ Files in `public/` are served exactly as committed, metadata included, and phone photos often
+> contain GPS coordinates. Before adding a photo, run `exiftool -gps:all= -xmp:geotag= <file>`.
+
 > ⚠️ Keep `pointer: { keys: false }` on the drag gesture
 > (`src/components/ui/DomeGallery/DomeGallery.tsx:537`). By default `@use-gesture` also emulates drags from
 > arrow keys, and `onDrag` reads `clientX`/`clientY`
