@@ -100,6 +100,34 @@ const getDataNumber = (el: HTMLElement, name: string, fallback: number) => {
   return Number.isFinite(n) ? n : fallback;
 };
 
+// buildItems fills the sphere column by column, so these offsets move between
+// neighbouring tiles in the flat list.
+const TILES_PER_COLUMN = 5;
+const COLUMN_STEP: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
+// Each column is listed from the bottom up.
+const ROW_STEP: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
+
+/** The tile a navigation key leads to, or null if the key isn't one. */
+function getKeyTarget(key: string, index: number, total: number) {
+  if (key in COLUMN_STEP) {
+    // The columns form a ring.
+    return (index + COLUMN_STEP[key] * TILES_PER_COLUMN + total) % total;
+  }
+  if (key in ROW_STEP) {
+    const row = (index % TILES_PER_COLUMN) + ROW_STEP[key];
+    return row < 0 || row >= TILES_PER_COLUMN ? index : index + ROW_STEP[key];
+  }
+  if (key === "Home") return 0;
+  if (key === "End") return total - 1;
+  return null;
+}
+
+/** The middle tile of the column that faces the viewer at rest. */
+function getFrontTileIndex(items: ItemDef[]) {
+  const front = items.findIndex((it) => it.x >= -1);
+  return Math.max(front, 0) + Math.floor(TILES_PER_COLUMN / 2);
+}
+
 function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
   const xCols = Array.from({ length: seg }, (_, i) => -37 + i * 2);
   const evenYs = [-4, -2, 0, 2, 4];
@@ -235,6 +263,7 @@ export default function DomeGallery({
   }, []);
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
+  const frontTileIndex = useMemo(() => getFrontTileIndex(items), [items]);
 
   const applyTransform = (xDeg: number, yDeg: number) => {
     const el = sphereRef.current;
@@ -657,6 +686,22 @@ export default function DomeGallery({
 
   const onTileKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const tiles = Array.from(
+        sphereRef.current?.querySelectorAll<HTMLElement>("[data-tile]") ?? []
+      );
+      const target = getKeyTarget(
+        e.key,
+        tiles.indexOf(e.currentTarget),
+        tiles.length
+      );
+      if (target !== null) {
+        e.preventDefault(); // arrows, Home and End would scroll the page
+        if (draggingRef.current || openingRef.current) return;
+        tiles[target].focus({ preventScroll: true });
+        return;
+      }
+
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault(); // Space would scroll the page
       if (e.repeat || draggingRef.current || openingRef.current) return;
@@ -669,11 +714,19 @@ export default function DomeGallery({
     [openItemFromElement, setRotationY, stopInertia]
   );
 
-  // Most tiles are on the far side of the globe, so bring a tabbed-to tile to
-  // the front. Mouse focus and focus returned after closing a photo stay put.
+  // Most tiles are on the far side of the globe, so bring a tile focused by
+  // keyboard to the front. Mouse focus and focus returned after closing a photo stay put.
   const onTileFocus = useCallback(
     (e: React.FocusEvent<HTMLDivElement>) => {
       const el = e.currentTarget;
+      // Keep one tab stop: the last focused tile. Set on the elements, because
+      // state would re-render every tile on each key press.
+      const previous = sphereRef.current?.querySelector<HTMLElement>(
+        '[data-tile][tabindex="0"]'
+      );
+      if (previous) previous.tabIndex = -1;
+      el.tabIndex = 0;
+
       if (restoringFocusRef.current || draggingRef.current) return;
       if (!el.matches(":focus-visible")) return;
       const parent = el.parentElement as HTMLElement;
@@ -907,7 +960,12 @@ export default function DomeGallery({
       >
         <main ref={mainRef} className={styles["sphere-main"]}>
           <div className={styles.stage}>
-            <div ref={sphereRef} className={styles.sphere}>
+            <div
+              ref={sphereRef}
+              className={styles.sphere}
+              role="group"
+              aria-label="Photos, use the arrow keys to move between them"
+            >
               {items.map((it, i) => (
                 <div
                   key={`${it.x},${it.y},${i}`}
@@ -928,8 +986,9 @@ export default function DomeGallery({
                 >
                   <div
                     className={styles["item__image"]}
+                    data-tile
                     role="button"
-                    tabIndex={0}
+                    tabIndex={i === frontTileIndex ? 0 : -1}
                     aria-label={it.alt || "Open image"}
                     onClick={onTileClick}
                     onKeyDown={onTileKeyDown}
