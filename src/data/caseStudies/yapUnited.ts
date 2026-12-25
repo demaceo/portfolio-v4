@@ -171,7 +171,7 @@ export const yapUnited: CaseStudy = {
     ],
     next: [
       "Finish the web version and give it a public address.",
-      "Have native speakers check the translated interface. The Spanish screen here is missing an \"ñ\" and uses a verb for \"Live\".",
+      "Have native speakers check the translated interface. A test can catch a missing translation, but not a wrong one.",
     ],
   },
   provenance:

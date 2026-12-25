@@ -256,3 +256,8 @@ Append-only. Newest entries at the bottom.
 
 - [[case-studies]]: third study at `/projects/yap-united`, with screens from a local web preview.
 - Corrected the project card and breakdown: no location-based zones or message limit exist in the app.
+
+## [2026-12-25] fix | Yap case study screens show corrected Spanish
+
+- [[case-studies]]: retook the two passed-phone screens and the share image after the Spanish fix in
+  `yap-united` (pull request 196), and replaced the line that pointed out the mistakes.
