@@ -247,3 +247,7 @@ Append-only. Newest entries at the bottom.
 
 - [[dome-gallery]]: the globe is one tab stop, and arrow keys, Home and End move between photos.
   Records a click bug found on `/woozyx3`, not yet fixed.
+
+## [2026-12-25] fix | Photo clicks that did nothing on /woozyx3
+
+- [[dome-gallery]]: a tile's wrapper no longer takes clicks meant for the photo.

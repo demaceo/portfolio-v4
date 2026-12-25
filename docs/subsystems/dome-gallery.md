@@ -8,7 +8,7 @@ sources:
   - code: src/components/features/scrapbook/ScrapbookAppView/ScrapbookAppView.tsx
   - code: src/app/woozyx3/page.tsx
   - code: src/lib/utils/overlayStack.ts
-verified_at: b789e14
+verified_at: 7a5b255
 ---
 
 # Dome gallery
@@ -76,8 +76,9 @@ cancels it.
 > ⚠️ Closing a photo returns focus by script, and browsers can treat that as keyboard focus. Use
 > `restoreFocus` for it, or the globe turns after a mouse click and Escape.
 
-## Known gap
+## Clicks
 
-> ⚠️ On `/woozyx3`, about 1 in 8 clicks on a photo does nothing. The tile (`.item__image`) and its
-> wrapper (`.item`) lie in the same 3D plane, and at some angles Chromium gives the click to the
-> wrapper, which has no handler. Setting `pointer-events: none` on `.item` fixed it in a trial.
+> ⚠️ Keep `pointer-events: none` on `.item`. The tile (`.item__image`) and its wrapper (`.item`) lie in
+> the same 3D plane, and at some angles Chromium gives the click to the wrapper, which has no
+> handler. On `/woozyx3` that lost about 1 in 8 clicks. Drags that start between photos still work,
+> because the drag listener is on the whole globe area.
