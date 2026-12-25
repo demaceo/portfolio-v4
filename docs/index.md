@@ -32,7 +32,7 @@ _No pages yet._
 - [[project-detail-modal]] -- Projects → one project: Services-style plate, browser frame for screenshots, fixed card height
 - [[case-studies]] -- `/projects/<slug>`: data-driven project pages, the scrolling phone walkthrough, how to add one
 - [[projects-coverflow]] -- Projects → "More" tab: keyboard and swipe paths, why the gesture's own arrow keys are off
-- [[dome-gallery]] -- Scrapbook and `/woozyx3` photo globe: two copies, where rotation lives, why arrow keys are off, keyboard and Escape handling
+- [[dome-gallery]] -- Scrapbook and `/woozyx3` photo globe: one shared component and its props, where rotation lives, why arrow keys are off, keyboard and Escape handling
 - [[seo-indexing]] -- sitemap.xml, robots.txt, `SITE_URL` canonical host, per-route metadata and JSON-LD, what is deliberately not indexed
 
 ## decisions
