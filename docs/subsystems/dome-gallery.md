@@ -8,7 +8,7 @@ sources:
   - code: src/components/features/scrapbook/ScrapbookAppView/ScrapbookAppView.tsx
   - code: src/app/woozyx3/page.tsx
   - code: src/lib/utils/overlayStack.ts
-verified_at: ecb4f5b
+verified_at: b789e14
 ---
 
 # Dome gallery
@@ -34,20 +34,35 @@ Both pages import the file directly. It is left out of `src/components/ui/index.
 using that barrel don't risk loading the gallery.
 
 > ⚠️ Keep `pointer: { keys: false }` on the drag gesture
-> (`src/components/ui/DomeGallery/DomeGallery.tsx:508`). By default `@use-gesture` also emulates drags from
+> (`src/components/ui/DomeGallery/DomeGallery.tsx:537`). By default `@use-gesture` also emulates drags from
 > arrow keys, and `onDrag` reads `clientX`/`clientY`
-> (`src/components/ui/DomeGallery/DomeGallery.tsx:450`), which key events do not have.
+> (`src/components/ui/DomeGallery/DomeGallery.tsx:479`), which key events do not have.
 > One arrow press on a focused photo then makes the rotation `NaN`: the globe jumps forward and
-> ignores every later drag. To support arrow keys, rotate from the gesture's `movement` instead.
+> ignores every later drag. Arrow keys are handled in `onTileKeyDown` instead (see Keyboard).
 
 ## Keyboard
+
+The globe is one tab stop: the last focused tile, or the front one at first. Only that tile has
+`tabindex="0"`. `onTileFocus` moves it by editing the two elements, because React state would re-render
+all 175 tiles on each key press.
+
+Left and Right move to the next column, all the way round. Up and Down move within a column and stop
+at its ends. Home and End go to the first and last tile. `getKeyTarget`
+(`src/components/ui/DomeGallery/DomeGallery.tsx:111`) works this out from the tile's position in the
+list.
+
+> ⚠️ `getKeyTarget` relies on the order `buildItems` creates: columns of five, each listed from the
+> bottom up. Change the layout and the arrow keys go to the wrong tiles.
+
+In the Scrapbook on desktop, Tab stays on the globe. The app window traps focus and has no other
+controls there. On phones, Tab also reaches the title bar buttons.
 
 Enter or Space opens the focused photo, focus moves into it, and Escape closes it and returns focus
 to its tile. The gallery ignores input for about half a second while a closed photo fades back in.
 
 > ⚠️ An open photo is built by hand in the DOM, not by React, so it registers itself on the shared
 > overlay stack (`pushOverlay` in `openItemFromElement`,
-> `src/components/ui/DomeGallery/DomeGallery.tsx:597`). Every path that closes a
+> `src/components/ui/DomeGallery/DomeGallery.tsx:626`). Every path that closes a
 > photo must call `popOverlay`. Without the stack, Escape closes the whole Scrapbook app instead of
 > the photo; with a missed pop, Escape stops working in the app behind it.
 
@@ -61,4 +76,8 @@ cancels it.
 > ⚠️ Closing a photo returns focus by script, and browsers can treat that as keyboard focus. Use
 > `restoreFocus` for it, or the globe turns after a mouse click and Escape.
 
-Known gap: all 175 tiles are separate tab stops.
+## Known gap
+
+> ⚠️ On `/woozyx3`, about 1 in 8 clicks on a photo does nothing. The tile (`.item__image`) and its
+> wrapper (`.item`) lie in the same 3D plane, and at some angles Chromium gives the click to the
+> wrapper, which has no handler. Setting `pointer-events: none` on `.item` fixed it in a trial.
