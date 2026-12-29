@@ -277,3 +277,9 @@ Append-only. Newest entries at the bottom.
 
 - [[case-studies]]: the screen was fixed in `fengshui` (pull request 36). The study now says it is
   repaired and works in a web preview, with a phone check and release still to do.
+
+## [2026-12-29] config | Squabble Up's own host sets all of its caching
+
+- `next.config.ts`: removed the year-long rule for `/_expo/static/*` on `squabble.demaceo.com`. The
+  game's Worker sends that header for real files since demaceo/hasanv#1262. The rule here also
+  put it on a missing file, which a browser could then keep in place of the game's code.

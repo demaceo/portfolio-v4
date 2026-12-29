@@ -26,6 +26,12 @@
  * the main domain redirects there. demaceo.com's DNS is at name.com, not Cloudflare, which is
  * why the Worker cannot take the subdomain as a Cloudflare custom domain itself.
  *
+ * No `headers()` rule here may match that host. The game's Worker sets the caching of every
+ * file it serves, and a rule here goes by address and is put on whatever comes back, "not found"
+ * included. One that kept `/_expo/static/*` for a year could leave a player with a blank game
+ * just after a release (2026-12-29), and an hour on its page or service worker would delay every
+ * update. That is why the public/ rules below carry `missing: ON_SQUABBLE`.
+ *
  * Also configures remote image domains for Next.js Image Optimization.
  *
  * @see https://nextjs.org/docs/app/api-reference/next-config-js
@@ -120,15 +126,6 @@ const nextConfig: NextConfig = {
       // The game's index.html is not matched here and keeps its own must-revalidate.
       {
         source: "/versus/assets/:path*",
-        headers: [{ key: "Cache-Control", value: IMMUTABLE_CACHE }],
-      },
-      // Squabble Up's content-hashed bundles. Every other file on that host (index.html, sw.js
-      // among them) keeps the Worker's own must-revalidate: the public/ rules above are kept off
-      // that host by `missing`, since the game's service worker decides what it caches, and an
-      // hour of HTTP cache on its shell would delay every update the game ships.
-      {
-        source: "/_expo/static/:path*",
-        has: ON_SQUABBLE,
         headers: [{ key: "Cache-Control", value: IMMUTABLE_CACHE }],
       },
     ];
